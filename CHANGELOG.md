@@ -1,5 +1,9 @@
 # Changelog
 
+## Unveröffentlicht
+
+- Import: eine Liste von Diensten ohne Hülle `{"services": …}` wird ebenfalls angenommen.
+
 ## 2.0.0-beta.1 – 2026-11-29
 
 - Kern aus der Consent-Erweiterung von KLXM Studio herausgelöst: Vorlagen, CSP-Liste, Web Component (JS/CSS), Compiler, Gestaltung, Protokoll, Ereignisse, Selbsttest.
