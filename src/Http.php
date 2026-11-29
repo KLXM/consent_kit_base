@@ -10,7 +10,7 @@ namespace Klxm\ConsentKitBase;
  *   POST /consent/save                → Http::save()
  *   GET  /consent/js/{service}.{part}.js → Http::code()
  *   GET  /consent/style.css           → Http::style()
- * and sends the returned [status, headers, body]. Rate limiting stays with the host (call it before save()).
+ * and sends the returned [status, headers, body]. Rate limiting and the Content Security Policy stay with the host.
  *
  * @phpstan-type Reply array{0: int, 1: array<string, string>, 2: string}
  */
@@ -124,12 +124,14 @@ final class Http
         }
         $versioned = is_string($query['v'] ?? null) && '' !== $query['v'];
 
+        $body = $js . "\n";
+
         return [200, [
             'Content-Type' => 'text/javascript; charset=utf-8',
             'Cache-Control' => $versioned ? 'public, max-age=31536000, immutable' : 'public, max-age=300',
-            'Content-Security-Policy' => "default-src 'none'; frame-ancestors 'none'",
+            'ETag' => self::etag($body),
             'X-Robots-Tag' => 'noindex',
-        ], $js . "\n"];
+        ], $body];
     }
 
     /**
@@ -145,11 +147,14 @@ final class Http
         }
         $versioned = ($query['v'] ?? '') === Design::version();
 
+        $css = Design::css();
+
         return [200, [
             'Content-Type' => 'text/css; charset=utf-8',
             'Cache-Control' => $versioned ? 'public, max-age=31536000, immutable' : 'public, max-age=300',
+            'ETag' => self::etag($css),
             'X-Robots-Tag' => 'noindex',
-        ], Design::css()];
+        ], $css];
     }
 
     public static function uuid(): string
@@ -159,6 +164,11 @@ final class Http
         $b[8] = chr((ord($b[8]) & 0x3F) | 0x80);
 
         return vsprintf('%s%s-%s-%s-%s-%s%s%s', str_split(bin2hex($b), 4));
+    }
+
+    private static function etag(string $body): string
+    {
+        return '"' . substr(sha1($body), 0, 16) . '"';
     }
 
     private static function lang(?string $l): string

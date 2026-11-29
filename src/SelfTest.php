@@ -155,7 +155,7 @@ final class SelfTest
         $this->check($st === 200 && json_decode($body, true)['state'] === null, 'Widerruf → kein Zustand');
         $b = Compiler::build('main', 'de');
         [$st, $h, $js] = Http::code('matomo.0.js', ['v' => 'x']);
-        $this->check($st === 200 && $js === $b['services']['matomo']['_chunks'][0] . "\n" && str_contains($h['Content-Security-Policy'], "default-src 'none'") && str_contains($h['Cache-Control'], 'immutable'), 'Inline-Code eines Dienstes als eigene Datei');
+        $this->check($st === 200 && $js === $b['services']['matomo']['_chunks'][0] . "\n" && str_contains($h['Cache-Control'], 'immutable') && isset($h['ETag']), 'Inline-Code eines Dienstes als eigene Datei');
         [$st] = Http::code('matomo.9.js', []);
         $this->check($st === 404, 'nicht vorhandener Teil → 404');
         [$st] = Http::code('../etc.a.js', []);
