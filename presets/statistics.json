@@ -6,6 +6,7 @@
       "group": "statistics",
       "provider": "Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland",
       "privacy_url": "https://policies.google.com/privacy",
+      "third_country": "USA",
       "description": {
         "de": "Webanalysedienst von Google, der die Nutzung der Website misst und statistisch auswertet. Dabei werden Cookies gesetzt und Nutzungsdaten an Google übertragen.",
         "en": "Web analytics service by Google that measures and statistically evaluates the use of the website. Cookies are set and usage data is transferred to Google.",
@@ -242,6 +243,7 @@
       "group": "statistics",
       "provider": "Microsoft Ireland Operations Limited, One Microsoft Place, South County Business Park, Leopardstown, Dublin 18, Ireland",
       "privacy_url": "https://www.microsoft.com/en-us/privacy/privacystatement",
+      "third_country": "USA",
       "description": {
         "de": "Analysedienst von Microsoft, der das Nutzungsverhalten mit Heatmaps und Sitzungsaufzeichnungen auswertet. Dabei werden Cookies gesetzt und Interaktionsdaten an Microsoft übertragen.",
         "en": "Analytics service by Microsoft that evaluates user behaviour using heatmaps and session recordings. Cookies are set and interaction data is transferred to Microsoft.",

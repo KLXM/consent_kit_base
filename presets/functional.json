@@ -6,6 +6,7 @@
       "group": "functional",
       "provider": "Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland",
       "privacy_url": "https://policies.google.com/privacy",
+      "third_country": "USA",
       "description": {
         "de": "Schutz von Formularen vor automatisierten Zugriffen durch eine Risikoanalyse. Beim Laden wird die IP-Adresse an Google übertragen, und es wird ein Cookie gesetzt.",
         "en": "Protects forms against automated access by means of a risk analysis. Loading the service transfers the IP address to Google and a cookie is set.",
@@ -62,6 +63,7 @@
       "group": "functional",
       "provider": "Intuition Machines, Inc., 1065 SW 8th St #704, Miami FL 33130, USA",
       "privacy_url": "https://www.hcaptcha.com/privacy",
+      "third_country": "USA",
       "description": {
         "de": "Schutz von Formularen vor automatisierten Zugriffen. Beim Laden wird die IP-Adresse an den Anbieter übertragen, und es werden Cookies gesetzt.",
         "en": "Protects forms against automated access. Loading the service transfers the IP address to the provider and cookies are set.",
@@ -142,6 +144,7 @@
       "group": "functional",
       "provider": "Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA",
       "privacy_url": "https://www.cloudflare.com/privacypolicy/",
+      "third_country": "USA",
       "description": {
         "de": "Schutz von Formularen vor automatisierten Zugriffen. Beim Laden werden die IP-Adresse und weitere Browsersignale an Cloudflare übertragen; nur bei aktivierter Pre-Clearance wird zusätzlich das Cookie cf_clearance mit einer vom Betreiber konfigurierten Dauer gesetzt.",
         "en": "Protects forms against automated access. Loading the service transfers the IP address and further browser signals to Cloudflare; only with pre-clearance enabled the cookie cf_clearance is additionally set with a duration configured by the site operator.",
@@ -200,6 +203,7 @@
       "group": "functional",
       "provider": "Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland",
       "privacy_url": "https://policies.google.com/privacy",
+      "third_country": "USA",
       "description": {
         "de": "Laden von Schriftarten von Servern von Google. Dabei werden die IP-Adresse, die angeforderte URL und Browserangaben an Google übertragen; Cookies werden laut Google nicht gesetzt.",
         "en": "Loads fonts from Google servers. This transfers the IP address, the requested URL and browser details to Google; according to Google no cookies are set.",
@@ -228,6 +232,7 @@
       "group": "functional",
       "provider": "Adobe Systems Software Ireland Limited, 4-6 Riverwalk, Citywest Business Park, Dublin 24, Ireland",
       "privacy_url": "https://www.adobe.com/privacy/policy.html",
+      "third_country": "USA",
       "description": {
         "de": "Laden von Schriftarten von Servern von Adobe. Dabei wird die IP-Adresse an Adobe übertragen; Cookies werden laut Adobe zur Bereitstellung der Schriften nicht gesetzt.",
         "en": "Loads fonts from Adobe servers. This transfers the IP address to Adobe; according to Adobe no cookies are set in order to serve the fonts.",
@@ -257,6 +262,7 @@
       "group": "functional",
       "provider": "Calendly, LLC, 115 E Main St., Ste A1B, Buford, GA 30518, USA",
       "privacy_url": "https://calendly.com/legal/privacy-notice",
+      "third_country": "USA",
       "description": {
         "de": "Einbettung der Terminbuchung von Calendly. Beim Laden wird die IP-Adresse an Calendly übertragen, und es können Cookies gesetzt werden.",
         "en": "Embeds Calendly appointment scheduling. Loading the content transfers the IP address to Calendly and cookies may be set.",
@@ -387,6 +393,7 @@
       "group": "functional",
       "provider": "tawk.to inc.",
       "privacy_url": "https://www.tawk.to/privacy-policy/",
+      "third_country": "USA",
       "description": {
         "de": "Live-Chat auf der Website. Beim Laden des Chats wird die IP-Adresse an den Anbieter übertragen, und es werden Cookies sowie Einträge im lokalen Speicher angelegt.",
         "en": "Live chat on the website. Loading the chat transfers the IP address to the provider, and cookies as well as local storage entries are created.",
@@ -485,6 +492,7 @@
       "group": "functional",
       "provider": "PayPal (Europe) S.à r.l. et Cie, S.C.A., 22-24 Boulevard Royal, L-2449 Luxembourg",
       "privacy_url": "https://www.paypal.com/de/legalhub/paypal/privacy-full",
+      "third_country": "USA",
       "description": {
         "de": "Bezahlfunktion über das JavaScript-SDK von PayPal. Beim Laden wird die IP-Adresse an PayPal übertragen, und es können Cookies gesetzt werden.",
         "en": "Payment function via the PayPal JavaScript SDK. Loading the SDK transfers the IP address to PayPal and cookies may be set.",

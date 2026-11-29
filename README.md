@@ -37,6 +37,32 @@ Ports::register($store, $texts, $links, $context, $theme, $sanitizer, $embeds);
 
 `Testing\MemoryPorts` setzt alle Ports im Speicher um – für Tests und `php bin/selftest`.
 
+## Rechtlicher Rahmen
+
+> **Keine Rechtsberatung.** consent_kit ist ein Werkzeug. Für die Einrichtung der konkreten Website – welche Dienste, welche
+> Texte, welche Gruppen – sind Agentur, Entwickler und Betreiber verantwortlich. **Lassen Sie die Einrichtung von einer
+> Rechtsanwältin bzw. einem Rechtsanwalt oder Ihrer bzw. Ihrem Datenschutzbeauftragten prüfen.**
+
+Umgesetzt nach diesen Vorgaben und Empfehlungen (Stand November 2026; Abgleich im Einzelnen:
+[consent_kit/docs/rechtliches.md](https://github.com/KLXM/consent_kit/blob/main/docs/rechtliches.md)):
+
+| Quelle | Was daraus umgesetzt ist |
+|---|---|
+| **§ 25 TDDDG** (früher TTDSG), Art. 5 Abs. 3 ePrivacy-Richtlinie | Kein Zugriff auf das Endgerät vor der Einwilligung: keine Cookies, kein Speicher, kein Dienst-Code vor der Entscheidung; „Notwendig“ nur für unbedingt Erforderliches, mit Warnung bei verdächtigen Diensten in dieser Gruppe |
+| **Art. 4 Nr. 11, Art. 7 DSGVO** | Freiwillig, für den bestimmten Fall, informiert, unmissverständlich: keine Vorauswahl, jeder Dienst einzeln wählbar; Widerruf jederzeit und so einfach wie die Einwilligung (Link „Datenschutz-Einstellungen“, sonst schwebende Schaltfläche), Hinweis „Widerruf wirkt für die Zukunft“ |
+| **Art. 7 Abs. 1, Art. 5 Abs. 2 DSGVO** (Nachweis) | Protokoll jeder Entscheidung mit Zeit, Domain, Stand und Auswahl; der Stand speichert Dienste, Texte und Darstellung; „Inhalt einmal laden“ wird protokolliert; Nachreichen, wenn das Speichern scheitert |
+| **Art. 5 Abs. 1 lit. c, e DSGVO** (Datenminimierung, Speicherbegrenzung) | Keine IP-Adresse, kein User-Agent, keine aufgerufene Seite im Protokoll; standardmäßig keine ID im Cookie; Aufbewahrung einstellbar (Standard 3 Jahre), Löschung per Cronjob |
+| **DSK – Orientierungshilfe für Anbieter:innen von digitalen Diensten**, Version 1.2 (11/2024) | „Alle ablehnen“ gleichwertig auf der ersten Ebene (Rn. 79 ff.); erste Ebene nennt Zwecke, Zahl der Anbieter und Drittländer (Rn. 53, 119); keine langlebige Kennung für den Nachweis (Rn. 84); Aufbewahrung auch überholter Texte (Rn. 85); erneute Abfrage bei geänderten Diensten |
+| **EDSA – Leitlinien 05/2020 zur Einwilligung**, Leitlinien 03/2022 zu Dark Patterns, Report der Cookie Banner Taskforce (01/2023) | Gleich gestaltete Schaltflächen, kein vorausgewähltes Feld, kein „Weitersurfen = Zustimmung“, Schließen ohne Entscheidung = keine Einwilligung |
+| **Art. 44 ff. DSGVO** (Drittländer) | Feld „Verarbeitung außerhalb der EU/des EWR“ je Dienst, Hinweis auf der ersten Ebene |
+| **Global Privacy Control** (Art. 21 Abs. 5 DSGVO) | Das Browser-Signal gilt standardmäßig als Ablehnung optionaler Dienste |
+| **BFSG / EN 301 549 / WCAG 2.2 AA** | Tastatur, Screenreader, Kontrastprüfung der Farben, Fokus wird nicht verdeckt (SC 2.4.11), keine Bewegung bei „Bewegung reduzieren“ |
+| **Google Consent Mode v2** (EU User Consent Policy) | Signale je Dienst, Standard „denied“ vor der Entscheidung |
+
+**Grenzen:** kein IAB TCF und keine Google-zertifizierte CMP – für AdSense, Ad Manager und AdMob ungeeignet. Die
+mitgelieferten Vorlagen (Anbieter, Cookies, Drittländer) sind Hinweise zum Stand ihres Prüfdatums und müssen vor dem
+Einsatz gegen die aktuellen Angaben der Anbieter geprüft werden.
+
 ## Prüfen
 
 ```bash

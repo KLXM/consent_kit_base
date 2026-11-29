@@ -6,6 +6,7 @@
       "group": "statistics",
       "provider": "Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland",
       "privacy_url": "https://policies.google.com/privacy",
+      "third_country": "USA",
       "description": {
         "de": "Webanalysedienst von Google, der die Nutzung der Website misst und statistisch auswertet. Dabei werden Cookies gesetzt und Nutzungsdaten an Google übertragen. Das Tag wird über den Google Tag Manager ausgespielt; die Einwilligung wird per Consent Mode an das Tag übermittelt.",
         "en": "Web analytics service by Google that measures and statistically evaluates the use of the website. Cookies are set and usage data is transferred to Google. The tag is delivered via Google Tag Manager; consent is passed to the tag via Consent Mode.",
@@ -88,6 +89,7 @@
       "group": "marketing",
       "provider": "Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland",
       "privacy_url": "https://policies.google.com/privacy",
+      "third_country": "USA",
       "description": {
         "de": "Werbedienst von Google zur Messung von Conversions nach Anzeigenklicks und zur Bildung von Remarketing-Zielgruppen. Dabei werden Cookies gesetzt und Daten an Google übertragen. Das Tag wird über den Google Tag Manager ausgespielt; die Einwilligung wird per Consent Mode an das Tag übermittelt.",
         "en": "Advertising service by Google for measuring conversions after ad clicks and for building remarketing audiences. Cookies are set and data is transferred to Google. The tag is delivered via Google Tag Manager; consent is passed to the tag via Consent Mode.",

@@ -6,6 +6,7 @@
       "group": "marketing",
       "provider": "Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland",
       "privacy_url": "https://policies.google.com/privacy",
+      "third_country": "USA",
       "description": {
         "de": "Tag-Management-System von Google, über das weitere Skripte (Tags) geladen werden. Laut Google erfasst der Tag Manager selbst keine Informationen über Besucher; die darüber ausgelösten Tags benötigen jeweils eine eigene Einwilligungssteuerung.",
         "en": "Tag management system by Google used to load further scripts (tags). According to Google, Tag Manager itself does not collect information about visitors; tags fired through it each need their own consent handling.",
@@ -51,6 +52,7 @@
       "group": "marketing",
       "provider": "Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland",
       "privacy_url": "https://policies.google.com/privacy",
+      "third_country": "USA",
       "description": {
         "de": "Werbedienst von Google zur Messung von Conversions nach Anzeigenklicks und zur Bildung von Remarketing-Zielgruppen. Dabei werden Cookies gesetzt und Daten an Google übertragen.",
         "en": "Advertising service by Google for measuring conversions after ad clicks and for building remarketing audiences. Cookies are set and data is transferred to Google.",
@@ -243,6 +245,7 @@
       "group": "marketing",
       "provider": "Meta Platforms Ireland Limited, Merrion Road, Dublin 4, D04 X2K5, Ireland",
       "privacy_url": "https://www.facebook.com/privacy/policy/",
+      "third_country": "USA",
       "description": {
         "de": "Tracking-Pixel von Meta (Facebook, Instagram) zur Messung von Werbekampagnen und zur Bildung von Zielgruppen. Dabei werden Cookies gesetzt und Nutzungsdaten an Meta übertragen.",
         "en": "Tracking pixel by Meta (Facebook, Instagram) for measuring advertising campaigns and building audiences. Cookies are set and usage data is transferred to Meta.",
@@ -347,6 +350,7 @@
       "group": "marketing",
       "provider": "LinkedIn Ireland Unlimited Company, Wilton Place, Dublin 2, Ireland",
       "privacy_url": "https://www.linkedin.com/legal/privacy-policy",
+      "third_country": "USA",
       "description": {
         "de": "Tracking-Tag von LinkedIn für Conversion-Messung, Retargeting und Website-Analysen zu LinkedIn-Kampagnen. Dabei werden Cookies gesetzt und Daten an LinkedIn übertragen.",
         "en": "Tracking tag by LinkedIn for conversion tracking, retargeting and website analytics for LinkedIn campaigns. Cookies are set and data is transferred to LinkedIn.",
@@ -580,6 +584,7 @@
       "group": "marketing",
       "provider": "TikTok Technology Limited, 10 Earlsfort Terrace, Dublin, D02 T380, Ireland",
       "privacy_url": "https://www.tiktok.com/legal/page/eea/privacy-policy/en",
+      "third_country": "USA, China u. a.",
       "description": {
         "de": "Tracking-Pixel von TikTok zur Messung und Optimierung von Werbekampagnen. Dabei werden Cookies gesetzt und Nutzungsdaten an TikTok übertragen.",
         "en": "Tracking pixel by TikTok for measuring and optimizing advertising campaigns. Cookies are set and usage data is transferred to TikTok.",
@@ -718,6 +723,7 @@
       "group": "marketing",
       "provider": "Pinterest Europe Ltd., Waterloo Exchange, 3rd Floor, Waterloo Road, Dublin 4, Ireland",
       "privacy_url": "https://policy.pinterest.com/en/privacy-policy",
+      "third_country": "USA",
       "description": {
         "de": "Tracking-Tag von Pinterest zur Messung von Conversions und zur Bildung von Zielgruppen für Pinterest-Anzeigen. Dabei werden Cookies gesetzt und Daten an Pinterest übertragen.",
         "en": "Tracking tag by Pinterest for measuring conversions and building audiences for Pinterest ads. Cookies are set and data is transferred to Pinterest.",
@@ -798,6 +804,7 @@
       "group": "marketing",
       "provider": "Microsoft Ireland Operations Limited, One Microsoft Place, South County Business Park, Leopardstown, Dublin 18, Ireland",
       "privacy_url": "https://www.microsoft.com/en-us/privacy/privacystatement",
+      "third_country": "USA",
       "description": {
         "de": "Universal Event Tracking von Microsoft Advertising zur Conversion-Messung und für Remarketing. Dabei werden Cookies gesetzt und Daten an Microsoft übertragen.",
         "en": "Universal Event Tracking by Microsoft Advertising for conversion measurement and remarketing. Cookies are set and data is transferred to Microsoft.",
@@ -938,6 +945,7 @@
       "group": "marketing",
       "provider": "HubSpot Ireland Limited (postal contact: HubSpot, Inc., Attn: Privacy and Data Protection Officer, Two Canal Park, Cambridge, MA 02141, USA)",
       "privacy_url": "https://legal.hubspot.com/privacy-policy",
+      "third_country": "USA",
       "description": {
         "de": "Tracking-Code der Marketing- und CRM-Plattform HubSpot, der Besuche auswertet und Besucher mit Kontakten (z. B. nach Formularübermittlung) verknüpft. Dabei werden Cookies gesetzt und Daten an HubSpot übertragen.",
         "en": "Tracking code of the HubSpot marketing and CRM platform that analyses visits and links visitors to contacts (e.g. after a form submission). Cookies are set and data is transferred to HubSpot.",
@@ -1110,6 +1118,7 @@
       "group": "marketing",
       "provider": "OpenAI Ireland Limited, 1st Floor, The Liffey Trust Centre, 117-126 Sheriff Street Upper, Dublin 1, D01 YC43, Ireland",
       "privacy_url": "https://openai.com/policies/eu-privacy-policy/",
+      "third_country": "USA",
       "description": {
         "de": "Messpixel von OpenAI zur Erfolgsmessung von Anzeigen in ChatGPT. Ordnet Aktionen auf der Website (z. B. Anfragen oder Käufe) Anzeigenklicks zu; dazu werden Cookies gesetzt und Ereignisdaten an OpenAI übertragen.",
         "en": "Measurement pixel by OpenAI for attributing conversions to ads in ChatGPT. Assigns actions on the website (e.g. enquiries or purchases) to ad clicks; cookies are set and event data is transferred to OpenAI.",
@@ -1203,6 +1212,7 @@
       "group": "marketing",
       "provider": "OpenAI Ireland Limited, 1st Floor, The Liffey Trust Centre, 117-126 Sheriff Street Upper, Dublin 1, D01 YC43, Ireland",
       "privacy_url": "https://openai.com/policies/eu-privacy-policy/",
+      "third_country": "USA",
       "description": {
         "de": "Messpixel von OpenAI zur Erfolgsmessung von Anzeigen in ChatGPT – geladen nur für Besucher, die über eine Anzeige in ChatGPT kommen (Klick-Kennung oppref in der Adresse) oder in den letzten 30 Tagen gekommen sind. Ordnet Aktionen auf der Website (z. B. Anfragen) Anzeigenklicks zu; dazu werden Cookies gesetzt und Ereignisdaten an OpenAI übertragen.",
         "en": "Measurement pixel by OpenAI for attributing conversions to ads in ChatGPT – loaded only for visitors arriving via an ad in ChatGPT (click reference oppref in the URL) or who did so within the last 30 days. Assigns actions on the website (e.g. enquiries) to ad clicks; cookies are set and event data is transferred to OpenAI.",
