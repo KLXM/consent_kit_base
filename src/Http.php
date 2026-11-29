@@ -10,6 +10,7 @@ namespace Klxm\ConsentKitBase;
  *   POST /consent/save                → Http::save()
  *   GET  /consent/js/{service}.{part}.js → Http::code()
  *   GET  /consent/style.css           → Http::style()
+ *   POST /consent/scan (admin only)   → Http::scan()
  * and sends the returned [status, headers, body]. Rate limiting and the Content Security Policy stay with the host.
  *
  * @phpstan-type Reply array{0: int, 1: array<string, string>, 2: string}
@@ -168,6 +169,33 @@ final class Http
             'ETag' => self::etag($css),
             'X-Robots-Tag' => 'noindex',
         ], $css];
+    }
+
+    /**
+     * POST /consent/scan (admin only) – names found by assets/js/consent-scan.mjs on a page of the own website:
+     * {"page":"/kontakt","entries":[{"name":"_ga","type":"cookie","days":730}],"hosts":[{"host":"www.googletagmanager.com","kind":"script"}]}.
+     * Same origin and Context::canManage() (the host routes it inside its admin session). Never values, only names.
+     * Answer: {@see Scanner::report()} with ok and page.
+     *
+     * @param array<string, mixed> $post   decoded JSON body
+     * @param array<string, mixed> $server $_SERVER-like array
+     * @return array{0: int, 1: array<string, string>, 2: string}
+     */
+    public static function scan(array $post, array $server, string $host): array
+    {
+        if (!self::sameOrigin($server, $host)) {
+            return self::json(403, ['ok' => false, 'error' => 'forbidden']);
+        }
+        if (!Ports::context()->canManage()) {
+            return self::json(403, ['ok' => false, 'error' => 'permission']);
+        }
+        $entries = is_array($post['entries'] ?? null) ? array_slice(array_values($post['entries']), 0, Scanner::MAX_ENTRIES) : [];
+        $hosts = is_array($post['hosts'] ?? null) ? array_slice(array_values($post['hosts']), 0, Scanner::MAX_HOSTS) : [];
+        $entries = array_values(array_filter($entries, static fn (mixed $e): bool => is_string($e) || is_array($e)));
+        $hosts = array_values(array_filter($hosts, static fn (mixed $h): bool => is_string($h) || is_array($h)));
+        $page = is_string($post['page'] ?? null) ? substr($post['page'], 0, 500) : '';
+
+        return self::json(200, ['ok' => true, 'page' => $page] + Scanner::report($entries, $hosts));
     }
 
     public static function uuid(): string

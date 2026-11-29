@@ -70,10 +70,15 @@ final class Presets
     public static function toService(string $key): ?array
     {
         $p = self::get($key);
-        if (!$p) return null;
+        return $p ? self::serviceFrom($p) : null;
+    }
+
+    /** Preset data (format of presets/FORMAT.md, e.g. from an import) → data for Store::saveService() (inactive, no ids) */
+    public static function serviceFrom(array $p): array
+    {
         return [
-            'skey' => $p['key'], 'grp' => isset(Schema::GROUPS[$p['group'] ?? '']) ? $p['group'] : 'statistics',
-            'name' => (string) $p['name'], 'provider' => (string) ($p['provider'] ?? ''), 'privacy_url' => (string) ($p['privacy_url'] ?? ''),
+            'skey' => (string) ($p['key'] ?? ''), 'grp' => isset(Schema::GROUPS[$p['group'] ?? '']) ? $p['group'] : 'statistics',
+            'name' => (string) ($p['name'] ?? ''), 'provider' => (string) ($p['provider'] ?? ''), 'privacy_url' => (string) ($p['privacy_url'] ?? ''),
             'third_country' => (string) ($p['third_country'] ?? ''),
             'description' => (array) ($p['description'] ?? []), 'params' => [], 'param_defs' => array_values((array) ($p['params'] ?? [])),
             'html_head' => (string) ($p['html_head'] ?? ''), 'html_body' => (string) ($p['html_body'] ?? ''),
@@ -82,7 +87,7 @@ final class Presets
             'embed_hosts' => array_values((array) ($p['embed_hosts'] ?? [])), 'embed_only' => self::embedOnly($p),
             'csp' => self::cspOf($p),
             'items' => self::items((array) ($p['items'] ?? [])),
-            'events' => [], 'variants' => [], 'hosts' => [], 'preset' => $p['key'],
+            'events' => [], 'variants' => [], 'hosts' => [], 'preset' => (string) ($p['key'] ?? ''),
             'sources' => array_values((array) ($p['sources'] ?? [])), 'verified' => (string) ($p['verified'] ?? ''),
             'note' => (array) ($p['note'] ?? []), 'active' => false,
         ];

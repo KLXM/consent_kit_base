@@ -4,4 +4,6 @@
 
 - Kern aus der Consent-Erweiterung von KLXM Studio herausgelöst: Vorlagen, CSP-Liste, Web Component (JS/CSS), Compiler, Gestaltung, Protokoll, Ereignisse, Selbsttest.
 - Anbindung über sieben Ports (`Store`, `Texts`, `Links`, `Context`, `Theme`, `HtmlSanitizer`, `EmbedRewriter`), Konstanten in `Schema`, feste Texte über `I18n` (Website: de, en, es, fr, it, nl; Verwaltung: de, en).
+- Werkzeuge: `Catalog` (Open Cookie Database als Datei `data/open-cookie-database.csv`, Apache-2.0; Suche mit Platzhalter-Einträgen, Laufzeit, Gruppe, passende Vorlage; `bin/catalog-update` lädt nur auf Aufruf neu), `Scanner` (`lookup()`, `hosts()`, `report()`) mit Browser-Skript `assets/js/consent-scan.mjs` und Endpunkt `Http::scan()` (Same-Origin, nur mit `Context::canManage()`), `Import\ConsentManager` (Tabellen oder JSON-Export von consent_manager → Dienste, Bericht), `Import\Json` (Exporte von consent_kit für REDAXO 5), `Import\Services::save()`; `Presets::serviceFrom()` für Vorlagen-Daten ohne Registrierung.
+- Selbsttest: Katalog, Scanner, Scan-Endpunkt, Importe; `Testing\MemoryPorts::$manage` für Verwaltungs-Endpunkte.
 - Standardumsetzungen `Basic\Sanitizer`, `Basic\Embeds` (YouTube/Vimeo, `<oembed>`), `Testing\MemoryPorts` und `bin/selftest`.

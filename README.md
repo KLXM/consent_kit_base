@@ -37,6 +37,17 @@ Ports::register($store, $texts, $links, $context, $theme, $sanitizer, $embeds);
 
 `Testing\MemoryPorts` setzt alle Ports im Speicher um – für Tests und `php bin/selftest`.
 
+## Werkzeuge
+
+| Werkzeug | Kern | Hülle |
+|---|---|---|
+| **Open Cookie Database** | `Catalog::lookup('_ga_ABC')` (exakt, sonst Platzhalter-Eintrag der OCD, z. B. `_ga_` → `_ga_*`) → Anbieter, Kategorie, Gruppe des Kerns, Zweck, Laufzeit, Datenschutz-URL, passende Vorlage; `Catalog::search()`, `Catalog::meta()`. Mitgeliefert in `data/open-cookie-database.csv` (Apache-2.0, Stand in `data/open-cookie-database.json`). | Knopf „Open Cookie Database laden“: CSV laden (`rex_socket`, HTTP-Client) → `Catalog::store($csv, $datei)` im eigenen Datenordner, beim Start `Catalog::useFile($datei)`. Ohne Hülle: `php bin/catalog-update [--out=…]`. Nie automatisch. |
+| **Cookie-Scanner** | `assets/js/consent-scan.mjs` lädt eine Seite der eigenen Website im unsichtbaren iframe und sammelt **Namen** (keine Werte) von Cookies, localStorage, sessionStorage sowie fremde Skript-/iframe-/Verbindungs-Hosts; `Http::scan()` → `Scanner::report()`: Status je Eintrag *bekannt* (beim Dienst dokumentiert, Laufzeit-Abgleich), *zuordenbar* (Vorlage oder Katalog kennt ihn), *unbekannt*; Vorschläge: neue Dienste aus Vorlagen, fehlende Einträge bei vorhandenen Diensten, Einträge inaktiver Dienste. `Scanner::labels()` liefert die Beschriftungen. | Endpunkt (z. B. `POST /consent/scan`) nur in der Verwaltung: JSON-Body dekodieren → `Http::scan($post, $_SERVER, $host)` (prüft Same-Origin und `Context::canManage()`), Antwort senden; Seite mit `<div data-consent-scan="…endpunkt…" data-labels="…">`, Eingabefeld `data-consent-scan-url`, Knopf `data-consent-scan-start`, Ausgabe `data-consent-scan-result`, Modul-Skript laden. Eigene Darstellung über das Ereignis `consentkit:scan` (`preventDefault()`). |
+| **Import aus consent_manager** | `Import\ConsentManager::fromArray($rows, [clang_id => 'de', …])` → Dienste im Kern-Format (inaktiv), eigene Texte geänderter Standardgruppen, Domains, Bericht (`imported`, `skipped`, `notes`); `fromJson()` für dessen JSON-Export. Gruppen: `required` → necessary, `statistics`, `marketing`, `external` → media, sonst Vorlage bzw. ähnlicher Name, sonst functional. | Tabellen `rex_consent_manager_cookiegroup`, `_cookie`, `_domain` lesen und übergeben; Ergebnis prüfen lassen, dann `Import\Services::save($r['services'])`, optional `texts` in die Einstellungen. |
+| **Import von Exporten** | `Import\Json::fromString($json)` – Exporte von consent_kit für REDAXO 5 und des Kerns (Format `presets/FORMAT.md`) als Dienste, consent_manager-Exporte werden erkannt. Als *Vorlagen* importieren: `Presets::import()`. | Datei-Upload, Bericht anzeigen, `Import\Services::save()`. |
+
+Importierte Dienste starten immer **inaktiv**; vorhandene Schlüssel werden nie überschrieben.
+
 ## Rechtlicher Rahmen
 
 > **Keine Rechtsberatung.** consent_kit ist ein Werkzeug. Für die Einrichtung der konkreten Website – welche Dienste, welche
@@ -67,8 +78,10 @@ Einsatz gegen die aktuellen Angaben der Anbieter geprüft werden.
 
 ```bash
 php bin/selftest
+php bin/catalog-update   # nur bei Bedarf: aktuelle Open Cookie Database laden
 ```
 
 ## Lizenz
 
-MIT – siehe [LICENSE](LICENSE) und [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+MIT – siehe [LICENSE](LICENSE) und [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Die mitgelieferte Open Cookie
+Database (`data/`) steht unter Apache-2.0 ([data/LICENSE-open-cookie-database.txt](data/LICENSE-open-cookie-database.txt)).

@@ -1,0 +1,74 @@
+#!/usr/bin/env php
+<?php
+// Download the current Open Cookie Database (only when called, never automatically):
+//   php bin/catalog-update                 → data/open-cookie-database.csv of the core
+//   php bin/catalog-update --out=/path.csv → own copy (e.g. the host's data folder, then Catalog::useFile())
+declare(strict_types=1);
+
+spl_autoload_register(static function (string $class): void {
+    if (str_starts_with($class, 'Klxm\\ConsentKitBase\\')) {
+        $f = dirname(__DIR__) . '/src/' . str_replace('\\', '/', substr($class, 20)) . '.php';
+        if (is_file($f)) {
+            require $f;
+        }
+    }
+});
+
+use Klxm\ConsentKitBase\Catalog;
+
+$out = Catalog::bundled();
+foreach (array_slice($argv, 1) as $arg) {
+    if (str_starts_with($arg, '--out=')) {
+        $out = substr($arg, 6);
+    } elseif (in_array($arg, ['-h', '--help'], true)) {
+        fwrite(STDOUT, "Usage: php bin/catalog-update [--out=/path/open-cookie-database.csv]\nSource: " . Catalog::SOURCE . "\n");
+        exit(0);
+    } else {
+        fwrite(STDERR, "Unknown argument: $arg\n");
+        exit(2);
+    }
+}
+
+/** GET with a timeout; null on failure */
+function fetch(string $url, array $headers = []): ?string
+{
+    $headers[] = 'User-Agent: consent_kit_base catalog-update';
+    if (function_exists('curl_init')) {
+        $c = curl_init($url);
+        curl_setopt_array($c, [CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => true, CURLOPT_TIMEOUT => 30, CURLOPT_HTTPHEADER => $headers, CURLOPT_FAILONERROR => true]);
+        $body = curl_exec($c);
+
+        return is_string($body) ? $body : null;
+    }
+    $ctx = stream_context_create(['http' => ['timeout' => 30, 'header' => implode("\r\n", $headers), 'ignore_errors' => false]]);
+    $body = @file_get_contents($url, false, $ctx);
+
+    return is_string($body) ? $body : null;
+}
+
+$csv = fetch(Catalog::SOURCE);
+if (null === $csv) {
+    fwrite(STDERR, 'Download failed: ' . Catalog::SOURCE . "\n");
+    exit(1);
+}
+// state of the source (best effort, the GitHub API may be rate limited)
+$meta = [];
+$api = fetch('https://api.github.com/repos/jkwakman/Open-Cookie-Database/commits?per_page=1&path=open-cookie-database.csv', ['Accept: application/vnd.github+json']);
+$commit = null !== $api ? json_decode($api, true)[0] ?? null : null;
+if (is_array($commit)) {
+    $meta['commit'] = (string) ($commit['sha'] ?? '');
+    $meta['date'] = substr((string) ($commit['commit']['committer']['date'] ?? ''), 0, 10);
+}
+$meta['license_file'] = 'LICENSE-open-cookie-database.txt';
+
+try {
+    $rows = Catalog::store($csv, $out, $meta);
+} catch (Throwable $e) {
+    fwrite(STDERR, $e->getMessage() . "\n");
+    exit(1);
+}
+fwrite(STDOUT, "Open Cookie Database: $rows entries → $out\n");
+if ($out !== Catalog::bundled()) {
+    fwrite(STDOUT, "Licence: Apache-2.0 – keep data/LICENSE-open-cookie-database.txt next to the copy you distribute.\n");
+}
+exit(0);
