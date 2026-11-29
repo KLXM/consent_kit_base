@@ -152,7 +152,7 @@
         "https://policies.google.com/technologies/cookies",
         "https://support.google.com/youtube/answer/171780"
       ],
-      "verified": "2026-09-21"
+      "verified": "2026-11-29"
     },
     {
       "key": "vimeo",
@@ -234,6 +234,57 @@
         },
         {
           "type": "cookie",
+          "name": "*_password",
+          "host": ".vimeo.com",
+          "duration": {
+            "value": 0,
+            "unit": "session"
+          },
+          "purpose": {
+            "de": "Speichert ein verschlüsseltes Passwort für ein passwortgeschütztes Video.",
+            "en": "Stores an encoded password for a password-protected video.",
+            "nl": "Slaat een gecodeerd wachtwoord op voor een met een wachtwoord beveiligde video.",
+            "it": "Memorizza una password codificata per un video protetto da password.",
+            "fr": "Enregistre un mot de passe encodé pour une vidéo protégée par mot de passe.",
+            "es": "Almacena una contraseña codificada para un vídeo protegido con contraseña."
+          }
+        },
+        {
+          "type": "cookie",
+          "name": "*_webinar_registrant",
+          "host": ".vimeo.com",
+          "duration": {
+            "value": 7,
+            "unit": "days"
+          },
+          "purpose": {
+            "de": "Speichert die ID einer für ein Webinar registrierten Person.",
+            "en": "Stores the ID of a person registered for a webinar.",
+            "nl": "Slaat de ID op van een persoon die zich voor een webinar heeft aangemeld.",
+            "it": "Memorizza l'ID di una persona registrata a un webinar.",
+            "fr": "Enregistre l’identifiant d’une personne inscrite à un webinaire.",
+            "es": "Almacena el ID de una persona registrada en un webinar."
+          }
+        },
+        {
+          "type": "cookie",
+          "name": "lc_*",
+          "host": ".vimeo.com",
+          "duration": {
+            "value": 7,
+            "unit": "days"
+          },
+          "purpose": {
+            "de": "Speichert die ID einer Person, die ein Registrierungsformular eines Videos ausgefüllt hat.",
+            "en": "Stores the ID of a person who submitted a video registration form.",
+            "nl": "Slaat de ID op van een persoon die een registratieformulier bij een video heeft ingevuld.",
+            "it": "Memorizza l'ID di una persona che ha inviato il modulo di registrazione di un video.",
+            "fr": "Enregistre l’identifiant d’une personne ayant envoyé le formulaire d’inscription d’une vidéo.",
+            "es": "Almacena el ID de una persona que ha enviado el formulario de registro de un vídeo."
+          }
+        },
+        {
+          "type": "cookie",
           "name": "player_clearance",
           "host": ".vimeo.com",
           "duration": {
@@ -304,9 +355,10 @@
       "sources": [
         "https://help.vimeo.com/hc/en-us/articles/26080940921361-Vimeo-Player-Cookies",
         "https://vimeo.com/cookie_policy",
-        "https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/"
+        "https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/",
+        "https://vimeo.com/legal/privacy/policy"
       ],
-      "verified": "2026-09-21"
+      "verified": "2026-11-29"
     },
     {
       "key": "google_maps",
@@ -357,7 +409,7 @@
         "https://policies.google.com/technologies/cookies",
         "https://developers.google.com/maps/documentation/embed/get-started"
       ],
-      "verified": "2026-09-21"
+      "verified": "2026-11-29"
     },
     {
       "key": "openstreetmap",
@@ -783,7 +835,7 @@
         "https://www.tiktok.com/legal/page/global/tiktok-website-cookies-policy/en",
         "https://developers.tiktok.com/doc/embed-videos/"
       ],
-      "verified": "2026-09-21"
+      "verified": "2026-11-29"
     },
     {
       "key": "podigee",
