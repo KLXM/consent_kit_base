@@ -3,14 +3,34 @@
     "description": "Consent management core shared by KLXM Studio and REDAXO (consent_kit): checked service presets, CSP-safe delivery, accessible banner web component, 2-click placeholders, Google Consent Mode v2, GPC, proof log without IP address",
     "type": "library",
     "license": "MIT",
-    "keywords": ["consent", "cookie", "gdpr", "dsgvo", "consent-mode", "csp", "redaxo", "klxm-studio"],
+    "keywords": [
+        "consent",
+        "cookie",
+        "gdpr",
+        "dsgvo",
+        "consent-mode",
+        "csp",
+        "redaxo",
+        "klxm-studio"
+    ],
     "homepage": "https://github.com/KLXM/consent_kit_base",
-    "authors": [{ "name": "KLXM Crossmedia GmbH and contributors" }],
+    "authors": [
+        {
+            "name": "KLXM Crossmedia GmbH and contributors"
+        }
+    ],
     "require": {
         "php": ">=8.4",
         "ext-json": "*"
     },
     "autoload": {
-        "psr-4": { "Klxm\\ConsentKitBase\\": "src/" }
+        "psr-4": {
+            "Klxm\\ConsentKitBase\\": "src/"
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "2.x-dev"
+        }
     }
 }
