@@ -109,10 +109,21 @@ final class Presets
                 'host' => trim((string) ($i['host'] ?? '')),
                 'value' => (int) ($d['value'] ?? $i['value'] ?? 0),
                 'unit' => isset(Schema::UNITS[$d['unit'] ?? $i['unit'] ?? '']) ? ($d['unit'] ?? $i['unit']) : 'session',
+                // purpose in all languages; purpose_de/purpose_en stay for older data
+                'purpose' => self::langMap($i['purpose'] ?? ['de' => $i['purpose_de'] ?? '', 'en' => $i['purpose_en'] ?? '']),
                 'purpose_de' => (string) ($i['purpose']['de'] ?? $i['purpose_de'] ?? ''),
                 'purpose_en' => (string) ($i['purpose']['en'] ?? $i['purpose_en'] ?? ''),
             ];
         }
+        return $out;
+    }
+
+    /** @return array<string, string> language code => text (non-empty values only) */
+    public static function langMap(mixed $v): array
+    {
+        if (is_string($v)) return '' !== trim($v) ? ['de' => $v] : [];
+        $out = [];
+        foreach ((array) $v as $k => $t) if (is_string($k) && is_string($t) && '' !== trim($t)) $out[strtolower($k)] = $t;
         return $out;
     }
 
@@ -141,7 +152,7 @@ final class Presets
             'gcm_signals' => $s['gcm'], 'embed_hosts' => $s['embed_hosts'], 'embed_only' => !empty($s['embed_only']),
             'csp' => array_filter($s['csp']),
             'items' => array_map(fn($i) => ['type' => $i['type'], 'name' => $i['name'], 'host' => $i['host'],
-                'duration' => ['value' => (int) $i['value'], 'unit' => $i['unit']], 'purpose' => ['de' => $i['purpose_de'], 'en' => $i['purpose_en']]], $s['items']),
+                'duration' => ['value' => (int) $i['value'], 'unit' => $i['unit']], 'purpose' => self::langMap($i['purpose'] ?? ['de' => $i['purpose_de'] ?? '', 'en' => $i['purpose_en'] ?? ''])], $s['items']),
             'events' => $origin['events'] ?? null,
             'sources' => $s['sources'] ?: ($origin['sources'] ?? []),
             'verified' => date('Y-m-d'),
@@ -184,7 +195,7 @@ final class Presets
     {
         if (!is_array($p)) return I18n::admin('kein Objekt');
         foreach (self::REQUIRED as $k) if (trim((string) ($p[$k] ?? '')) === '') return I18n::admin('„{field}“ fehlt', ['field' => $k]);
-        if (!preg_match('~^[a-z0-9_]{1,60}$~', (string) $p['key'])) return I18n::admin('Schlüssel nur a–z, 0–9, _');
+        if (!preg_match('~^[a-z0-9_]{1,64}$~', (string) $p['key'])) return I18n::admin('Schlüssel nur a–z, 0–9, _');
         if (!isset(Schema::GROUPS[(string) $p['group']])) return I18n::admin('unbekannte Gruppe „{group}“', ['group' => (string) $p['group']]);
         foreach ((array) ($p['items'] ?? []) as $item) {
             if (!is_array($item) || trim((string) ($item['name'] ?? '')) === '') return I18n::admin('Eintrag unter „items“ ohne Namen');

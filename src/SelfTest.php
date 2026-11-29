@@ -28,6 +28,7 @@ final class SelfTest
             $t->http(Ports::store());
             $t->config();
             $t->legal(Ports::store());
+            $t->hosts(Ports::store());
         }
         echo "\nconsent:selftest: {$t->ok} ok, {$t->fail} Fehler\n";
         return $t->fail ? 1 : 0;
@@ -212,5 +213,45 @@ final class SelfTest
         $issues = Consent::necessaryIssues(['services' => ['matomo' => ['grp' => 'necessary', 'gcm' => [], 'hosts' => ['script' => ['https://stats.example.org']]]]]);
         $this->check(isset($issues['matomo']), 'Warnung: Statistik-Dienst in „Notwendig“');
         $this->check(Consent::necessaryIssues(['services' => ['own' => ['grp' => 'necessary', 'gcm' => [], 'hosts' => []]]]) === [], 'eigener notwendiger Dienst ohne fremde Hosts: keine Warnung');
+    }
+
+    /** What hosts need (REDAXO 5/6, Studio): cookie name, own texts, languages of purposes, hooks, marker, nonce */
+    private function hosts(Testing\MemoryPorts $p): void
+    {
+        echo "Für die Hüllen (Cookie-Name, Texte, Haken, Ausgabe)\n";
+        Config::cookie('consent_kit');
+        [, $h] = Http::save(['action' => 'accept_all', 'accepted' => ['matomo']], ['HTTP_SEC_FETCH_SITE' => 'same-origin'], 'example.org', true);
+        $this->check(str_starts_with($h['Set-Cookie'] ?? '', 'consent_kit='), 'Cookie-Name einstellbar (REDAXO 5 behält „consent_kit“)');
+        Config::reset();
+        $p->settings['texts'] = ['de' => ['accept_all' => 'Einverstanden', 'group_statistics' => 'Reichweitenmessung', 'unknown_key' => 'x']];
+        Consent::flush();
+        $b = Compiler::build('main', 'de');
+        $names = array_column($b['groups'], 'name', 'key');
+        $this->check(Consent::texts('de')['accept_all'] === 'Einverstanden' && !isset(Consent::texts('de')['unknown_key']), 'eigene Texte je Sprache, unbekannte Schlüssel entfallen');
+        $this->check(($names['statistics'] ?? '') === 'Reichweitenmessung', 'eigener Name einer Gruppe');
+        unset($p->settings['texts']);
+        Consent::flush();
+        $nl = Compiler::build('main', 'nl');
+        $p->languages = ['de', 'en', 'nl'];
+        Consent::flush();
+        $nl = Compiler::build('main', 'nl');
+        $purposes = array_column($nl['services']['matomo']['items'] ?? [], 'purpose');
+        $this->check($purposes !== [] && $purposes[0] !== '' && $purposes[0] !== ($b['services']['matomo']['items'][0]['purpose'] ?? null), 'Zweck der Speichereinträge auch auf Niederländisch');
+        $p->languages = ['de', 'en'];
+        $seen = [];
+        Config::listen(function (array $row) use (&$seen): void { $seen[] = $row['action']; });
+        Config::filter(fn (array $cfg): array => ['layout' => 'bar'] + $cfg);
+        Http::save(['action' => 'reject_all'], ['HTTP_SEC_FETCH_SITE' => 'same-origin'], 'example.org', true);
+        $this->check($seen === ['reject_all'], 'Haken nach dem Speichern (z. B. CONSENT_KIT_SAVED)');
+        $tags = Consent::headTags(['nonce' => 'abc']);
+        $this->check(str_contains($tags, 'nonce="abc"') && str_contains($tags, '"layout":"bar"'), 'Nonce am Skript, Filter der Konfiguration (z. B. CONSENT_KIT_CONFIG)');
+        $html = Consent::filterHtml('<html><head><title>x</title>' . Consent::MARKER . '<script src="a.js"></script></head><body></body></html>', []);
+        $this->check(strpos($html, 'cms-consent-config') < strpos($html, 'a.js') && !str_contains($html, Consent::MARKER), 'Platzmarke im Template bestimmt die Stelle');
+        Config::reset();
+        $p->settings['gcm'] = 'off';
+        Consent::flush();
+        $this->check(Consent::config(Compiler::build('main', 'de'))['gcm'] === null, 'Consent Mode abschaltbar');
+        unset($p->settings['gcm']);
+        Consent::flush();
     }
 }

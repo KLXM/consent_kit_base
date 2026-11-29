@@ -96,7 +96,7 @@ final class Http
         $days = max(1, min(400, (int) Consent::settings()['days']));
         $state = ['id' => $withId ? $id : '', 'e' => Consent::epoch(), 'rev' => $rev, 'ts' => time(), 'a' => (object) $a, 'r' => (object) $rj];
         $withdraw = 'withdraw' === $action;
-        $cookie = Consent::COOKIE . '=' . ($withdraw ? '' : rawurlencode((string) json_encode($state, JSON_UNESCAPED_SLASHES)))
+        $cookie = Consent::cookieName() . '=' . ($withdraw ? '' : rawurlencode((string) json_encode($state, JSON_UNESCAPED_SLASHES)))
             . '; Max-Age=' . ($withdraw ? 0 : $days * 86400) . '; Path=' . ('' !== $path ? $path : '/') . '; SameSite=Lax' . ($secure ? '; Secure' : '');
         $reply = self::json(200, ['ok' => true, 'state' => $withdraw ? null : $state]);
         $reply[1]['Set-Cookie'] = $cookie;
@@ -114,7 +114,7 @@ final class Http
      */
     public static function code(string $file, array $query): array
     {
-        if (!Consent::enabled() || !preg_match('~^([a-z0-9_]{1,60})\.(d|a|r|\d{1,2})\.js$~', $file, $m)) {
+        if (!Consent::enabled() || !preg_match('~^([a-z0-9_]{1,64})\.(d|a|r|\d{1,2})\.js$~', $file, $m)) {
             return self::notFound();
         }
         $b = Compiler::build(null, self::lang(is_string($query['l'] ?? null) ? $query['l'] : null));
