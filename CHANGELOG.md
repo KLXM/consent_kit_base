@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.0.0-beta.4 – 2026-11-29
+
+- Platzhalter (`<consent-embed>`): unter dem Text Drittland (falls eingetragen) und Link zur Datenschutzerklärung des Anbieters – Information an der Stelle der Einwilligung (DSK OH Rn. 53, 121). Keine neuen Texte nötig.
+- Neue Einstellung `reject_days`: eigene Gültigkeit einer reinen Ablehnung (0 = wie `days`), vorbereitet für die Sperrfrist nach Ablehnung im Digital Omnibus (noch kein geltendes Recht). `Consent::rejectDays()`, Konfiguration `rejectDays`.
+- `Consent::cspMerge($header)`: fügt die Hosts der eingewilligten Dienste in eine vorhandene Content Security Policy der Website ein.
+- Import (JSON): Angaben, die der Export nicht enthält – Drittland, Einbettungs-Hosts, Cookies/Speicher, CSP, Quellen –, kommen aus der gleichnamigen Vorlage (Exporte von REDAXO 5 vor 1.7 kennen kein Drittland). Meldung „#3: …“ ohne Leerzeichen.
+- Mitwirken: PR-Vorlage mit Pflichtabschnitten (CI), Prüfung der Vorlagen (`bin/presets-lint`), CODEOWNERS.
+- Selbsttest: 145 Prüfungen.
+
 ## 2.0.0-beta.3 – 2026-11-29
 
 - `Consent::previewConfig()` für Vorschauen in der Verwaltung (kein Cookie, kein Protokoll, kein Consent Mode, Beispieldienst).

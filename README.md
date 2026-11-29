@@ -12,7 +12,8 @@ Sprachen, Links, Design, Verwaltung) ist eigene Sache der Hülle.
 - **Geprüfte Vorlagen** für gängige Dienste (`presets/*.json`, Format in `presets/FORMAT.md`) mit Quellen und Prüfdatum, CSP-Hosts je Dienst (`presets/_csp.json`).
 - **CSP ohne Inline-Code:** Konfiguration als JSON-Datenblock, Code der Dienste als Dateien von der eigenen Domain, fremde Hosts erst nach Einwilligung in der CSP.
 - **Barrierefreie Web Component** (`assets/js/consent.js` ≈ 5 KB, Oberfläche `consent-ui.mjs` erst bei Bedarf), Gestaltung über `--ck-*` aus den Design-Tokens der Website.
-- **2-Klick-Platzhalter** (`<consent-embed>`), „Hinweis nur, wenn nötig“, Google Consent Mode v2, Global Privacy Control, Protokoll ohne IP-Adresse.
+- **CSP der Website:** `Consent::cspSources()` (Hosts der eingewilligten Dienste) und `Consent::cspMerge($header)` für Projekte mit eigener Richtlinie.
+- **2-Klick-Platzhalter** (`<consent-embed>`, nennt Drittland und Datenschutzerklärung des Anbieters), „Hinweis nur, wenn nötig“, Google Consent Mode v2, Global Privacy Control, Protokoll ohne IP-Adresse.
 - **JavaScript-API** `window.cmsConsent` (has, accepted, accept, open, withdraw, reset, onChange, embed, allowEmbed), Ereignisse `consentkit:ready`/`consentkit:change`.
 
 ## Anbindung (Ports)

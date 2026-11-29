@@ -154,6 +154,18 @@ final class SelfTest
         $this->check(array_keys((array) ($d['state']['a'] ?? [])) === ['matomo'], 'nur aktive optionale Dienste werden übernommen');
         $this->check(str_contains($h['Set-Cookie'] ?? '', Consent::COOKIE . '=') && str_contains($h['Set-Cookie'], 'Secure'), 'Cookie per Set-Cookie (Secure)');
         $this->check($p->logCount() === 1 && $p->log[0]['accepted'] === ['matomo'] && !isset($p->log[0]['ip']), 'Protokoll ohne IP-Adresse');
+        $this->check(str_contains($h['Set-Cookie'], 'Max-Age=' . (365 * 86400)), 'Zustimmung: Laufzeit „days“');
+        Config::settings(['reject_days' => 183]);
+        Consent::flush();
+        [, $h] = Http::save(['action' => 'reject_all', 'lang' => 'de'], $same, 'example.org', true);
+        $this->check(str_contains($h['Set-Cookie'] ?? '', 'Max-Age=' . (183 * 86400)), 'reine Ablehnung: eigene Laufzeit „reject_days“ (Digital Omnibus)');
+        Config::settings(['reject_days' => 0]);
+        Consent::flush();
+        $p->log = [];
+        [, $h] = Http::save(['action' => 'reject_all', 'lang' => 'de'], $same, 'example.org', true);
+        $this->check(str_contains($h['Set-Cookie'] ?? '', 'Max-Age=' . (365 * 86400)), 'reject_days 0 = wie „days“');
+        $p->log = [];
+        [$st, $h] = Http::save(['action' => 'custom', 'accepted' => ['matomo'], 'lang' => 'de'], $same, 'example.org', true);
         [$st] = Http::save(['action' => 'custom'], ['HTTP_SEC_FETCH_SITE' => 'cross-site'], 'example.org', true);
         $this->check($st === 403, 'fremde Seite → 403');
         [$st] = Http::save(['action' => 'custom'], ['HTTP_ORIGIN' => 'https://evil.example'], 'example.org', true);
@@ -396,6 +408,13 @@ final class SelfTest
         echo "Import ohne Hülle {\"services\": …}\n";
         $r = Import\Json::fromString('[{"key":"bare_test","name":"Test","group":"functional"}]', [], []);
         $this->check(array_column($r['services'], 'skey') === ['bare_test'], 'nackte Liste von Diensten wird angenommen');
+
+        echo "CSP der Website ergänzen (cspMerge)\n";
+        $m = Consent::cspMerge("default-src 'self'; script-src 'self' 'nonce-x'; frame-src 'none'", ['script-src' => ['https://a.example'], 'frame-src' => ['https://www.youtube-nocookie.com'], 'img-src' => ['https://i.example']]);
+        $this->check(str_contains($m, "script-src 'self' 'nonce-x' https://a.example"), 'vorhandene Direktive bekommt die Quellen');
+        $this->check(str_contains($m, 'frame-src https://www.youtube-nocookie.com') && !str_contains($m, "'none' https"), "'none' wird ersetzt");
+        $this->check(str_contains($m, "img-src 'self' https://i.example"), 'fehlende Direktive startet mit default-src');
+        $this->check(Consent::cspMerge("default-src 'self'", []) === "default-src 'self'", 'ohne Einwilligung bleibt die Richtlinie');
 
         echo "Import ergänzt fehlende Felder aus der Vorlage\n";
         $r = Import\Json::fromString('{"services":[{"key":"vimeo","name":"Vimeo","group":"media"},{"key":"youtube","name":"YouTube","group":"media","third_country":""},{"name":"x"}]}', [], []);

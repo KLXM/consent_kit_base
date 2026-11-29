@@ -45,8 +45,8 @@ export function mount(api) {
     return null;
   });
   /** Cookie „cms_consent“ – entsteht erst hier, durch eine Entscheidung (der Server bestätigt ihn per Set-Cookie) */
-  const setCookie = v => {
-    d.cookie = cfg.cookie + '=' + v + '; Max-Age=' + (v ? cfg.days * 86400 : 0) + '; Path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+  const setCookie = (v, days = cfg.days) => {
+    d.cookie = cfg.cookie + '=' + v + '; Max-Age=' + (v ? days * 86400 : 0) + '; Path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
   };
   /** Beim Widerruf: dokumentierte Cookies/Storage-Einträge löschen (eigene Domain und Überdomains) */
   const clearItems = s => {
@@ -72,7 +72,7 @@ export function mount(api) {
     const old = api._.state();
     api._.setState({ id: cfg.withId ? (old?.id || uuid()) : '', e: cfg.epoch, rev: cfg.rev, ts: Math.floor(Date.now() / 1000), a, r });
     if (cfg.preview) { emit('change', action); return; }
-    setCookie(encodeURIComponent(JSON.stringify(api._.state())));
+    setCookie(encodeURIComponent(JSON.stringify(api._.state())), Object.keys(a).length ? cfg.days : (cfg.rejectDays || cfg.days));
     store(() => sessionStorage.removeItem(cfg.dismissKey));
     const req = post({ id: api._.state().id, action, accepted: Object.keys(a), gpc, lang: cfg.lang });
     let reload = false;
@@ -388,7 +388,12 @@ export function mount(api) {
         for (const l of cfg.links) if (l.key) links[l.key] = l;
         links.service_privacy = { label: fill(t.privacy_policy_of, { name }), url: s.privacyUrl, external: true };
         const once = !s.x;   // Dienste mit fremden Skript-Hosts brauchen die Einwilligung (CSP) – kein „einmal laden“
-        body = `<p>${fillHtml(t.embed_text, { name }, links)}</p>
+        // first layer at the content (DSK OH Rn. 53, 121): third country and the provider's privacy policy
+        const facts = [
+          s.thirdCountry ? esc(t.third_country + ': ' + s.thirdCountry) : '',
+          s.privacyUrl && !String(t.embed_text).includes('{service_privacy}') ? fillHtml('{service_privacy}', { name }, links) : '',
+        ].filter(Boolean);
+        body = `<p>${fillHtml(t.embed_text, { name }, links)}</p>${facts.length ? `<p class="facts">${facts.join(' · ')}</p>` : ''}
           <div class="buttons${once ? '' : ' two'}">
             ${once ? `<button type="button" class="btn" part="button" data-action="once">${esc(t.embed_once)}</button>` : ''}
             ${!s.required ? `<button type="button" class="btn" part="button" data-action="always">${esc(fill(t.embed_always, { name }))}</button>` : ''}

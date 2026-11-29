@@ -94,7 +94,7 @@ final class Http
         $rev = Compiler::revision($b);
         Log::add($id, $action, array_keys($a), array_keys($rj), $rev, $b['domain'], $gpc, $lang);
 
-        $days = max(1, min(400, (int) Consent::settings()['days']));
+        $days = [] === $a ? Consent::rejectDays() : max(1, min(400, (int) Consent::settings()['days']));
         $state = ['id' => $withId ? $id : '', 'e' => Consent::epoch(), 'rev' => $rev, 'ts' => time(), 'a' => (object) $a, 'r' => (object) $rj];
         $withdraw = 'withdraw' === $action;
         $cookie = Consent::cookieName() . '=' . ($withdraw ? '' : rawurlencode((string) json_encode($state, JSON_UNESCAPED_SLASHES)))
