@@ -1,0 +1,30 @@
+#!/usr/bin/env php
+<?php
+// Every preset needs sources and a verified date (CONTRIBUTING.md) – used in CI.
+declare(strict_types=1);
+
+$errors = [];
+foreach (glob(dirname(__DIR__) . '/presets/*.json') ?: [] as $file) {
+    if (str_starts_with(basename($file), '_')) {
+        continue;
+    }
+    $data = json_decode((string) file_get_contents($file), true);
+    if (!is_array($data) || !is_array($data['services'] ?? null)) {
+        $errors[] = basename($file) . ': no {"services": [...]}';
+        continue;
+    }
+    foreach ($data['services'] as $p) {
+        $key = (string) ($p['key'] ?? '?');
+        if ([] === array_filter((array) ($p['sources'] ?? []), static fn ($s): bool => is_string($s) && str_starts_with($s, 'https://'))) {
+            $errors[] = basename($file) . " $key: sources missing (https links to the provider's documentation)";
+        }
+        if (!preg_match('~^\d{4}-\d{2}-\d{2}$~', (string) ($p['verified'] ?? ''))) {
+            $errors[] = basename($file) . " $key: verified (YYYY-MM-DD) missing";
+        }
+    }
+}
+foreach ($errors as $e) {
+    fwrite(STDERR, "::error::$e\n");
+}
+echo count($errors) ? count($errors) . " problem(s)\n" : "presets ok\n";
+exit($errors ? 1 : 0);

@@ -1,0 +1,42 @@
+name: Prüfungen
+
+on:
+  push:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  selftest:
+    name: Selbsttest und Vorlagen
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+      - run: php bin/selftest
+      - name: Vorlagen haben Quellen und Prüfdatum
+        run: php bin/presets-lint
+
+  template:
+    name: PR-Vorlage ausgefüllt
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Abschnitte Anlass, Quellen, Geprüft vorhanden und nicht leer
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          missing=""
+          for h in "## Anlass" "## Quellen" "## Geprüft"; do
+            section=$(printf '%s\n' "$BODY" | awk -v h="$h" '$0==h{f=1;next} /^## /{f=0} f' | sed -e 's/<!--.*-->//g' | grep -v '^[[:space:]]*$' || true)
+            [ -z "$section" ] && missing="$missing $h"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Bitte die PR-Vorlage ausfüllen – leer oder fehlend:$missing"
+            exit 1
+          fi
