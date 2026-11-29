@@ -396,5 +396,13 @@ final class SelfTest
         echo "Import ohne Hülle {\"services\": …}\n";
         $r = Import\Json::fromString('[{"key":"bare_test","name":"Test","group":"functional"}]', [], []);
         $this->check(array_column($r['services'], 'skey') === ['bare_test'], 'nackte Liste von Diensten wird angenommen');
+
+        echo "Import ergänzt fehlende Felder aus der Vorlage\n";
+        $r = Import\Json::fromString('{"services":[{"key":"vimeo","name":"Vimeo","group":"media"},{"key":"youtube","name":"YouTube","group":"media","third_country":""},{"name":"x"}]}', [], []);
+        $byKey = array_column($r['services'], null, 'skey');
+        $this->check('' !== ($byKey['vimeo']['third_country'] ?? ''), 'Drittland kommt aus der Vorlage, wenn der Export keins hat');
+        $this->check([] !== ($byKey['vimeo']['items'] ?? []) && [] !== ($byKey['vimeo']['embed_hosts'] ?? []), 'Speicher-Einträge und Einbettungs-Hosts aus der Vorlage');
+        $this->check('' === ($byKey['youtube']['third_country'] ?? null), 'ein im Export leeres Drittland bleibt leer');
+        $this->check(str_starts_with($r['skipped'][0] ?? '', '#3:'), 'Meldung ohne Leerzeichen vor dem Doppelpunkt');
     }
 }
