@@ -446,6 +446,74 @@ final class Consent
         return $out;
     }
 
+    /**
+     * Embeds in finished HTML (rich text, modules of other addons): <oembed> → iframe (EmbedRewriter port), then every
+     * <iframe> whose host belongs to an active optional service → 2-click placeholder. Iframes inside <template>,
+     * <consent-embed>, <noscript> or <textarea> and of services without consent requirement stay as they are.
+     */
+    public static function filterEmbeds(string $html): string
+    {
+        if (!self::enabled() || (!str_contains($html, '<iframe') && !str_contains($html, '<oembed'))) return $html;
+        $html = Ports::embeds()->rewrite($html);
+        $b = Compiler::build();
+        $map = [];
+        foreach ($b['services'] as $k => $c) {
+            if ($c['grp'] !== 'necessary') foreach ($c['embed'] as $h) $map[strtolower((string) $h)] = (string) $k;
+        }
+        if (!$map) return $html;
+        $parts = preg_split('~(<(template|consent-embed|noscript|textarea)\b.*?</\2\s*>)~is', $html, -1, PREG_SPLIT_DELIM_CAPTURE) ?: [$html];
+        $out = '';
+        for ($i = 0, $n = count($parts); $i < $n; $i++) {
+            if ($i % 3 === 1) { $out .= $parts[$i]; continue; }
+            if ($i % 3 === 2) continue;
+            $out .= (string) preg_replace_callback('~<iframe\b[^>]*\ssrc\s*=\s*(["\'])(https://[^"\']+)\1[^>]*>\s*</iframe>~i', static function (array $m) use ($map): string {
+                $host = strtolower((string) parse_url(html_entity_decode($m[2], ENT_QUOTES | ENT_HTML5), PHP_URL_HOST));
+                foreach ($map as $h => $key) {
+                    if ($host === $h || str_ends_with($host, '.' . $h)) {
+                        $title = preg_match('~\stitle\s*=\s*(["\'])(.*?)\1~i', $m[0], $t) ? html_entity_decode($t[2], ENT_QUOTES | ENT_HTML5) : '';
+                        return self::embed($key, $m[0], ['title' => $title]);
+                    }
+                }
+                return $m[0];
+            }, $parts[$i]);
+        }
+        return $out;
+    }
+
+    /**
+     * Overview of the services for the privacy policy (all active services of the domain, grouped, with provider,
+     * purpose, third country, privacy policy and storage entries) – plain HTML with classes consent-overview__*.
+     */
+    public static function overview(?string $lang = null): string
+    {
+        if (!self::enabled()) return '';
+        $b = Compiler::build(null, $lang);
+        $t = self::texts($b['lang']);
+        $h = '<div class="consent-overview">';
+        foreach ($b['groups'] as $g) {
+            $h .= '<section class="consent-overview__group"><h3>' . self::e($g['name']) . '</h3><p>' . self::e($g['description']) . '</p>';
+            foreach ($g['services'] as $s) {
+                $h .= '<div class="consent-overview__service"><h4>' . self::e($s['name']) . '</h4>' . ($s['description'] !== '' ? '<p>' . self::e($s['description']) . '</p>' : '') . '<dl>';
+                if ($s['provider'] !== '') $h .= '<dt>' . self::e($t['provider']) . '</dt><dd>' . self::e($s['provider']) . '</dd>';
+                if (($s['thirdCountry'] ?? '') !== '') $h .= '<dt>' . self::e($t['third_country']) . '</dt><dd>' . self::e($s['thirdCountry']) . '</dd>';
+                if ($s['privacyUrl'] !== '' && ($u = Ports::sanitizer()->safeHref($s['privacyUrl'])) !== '') {
+                    $h .= '<dt>' . self::e($t['privacy_policy']) . '</dt><dd><a href="' . self::e($u) . '" rel="noopener" target="_blank">' . self::e(I18n::site('Datenschutzerklärung von {name}', $b['lang'], ['name' => $s['name']])) . ' <span class="consent-overview__sr">' . self::e($t['new_tab']) . '</span></a></dd>';
+                }
+                $h .= '</dl>';
+                if ($s['items']) {
+                    $h .= '<table class="consent-overview__items"><caption>' . self::e($t['storage']) . '</caption><thead><tr><th scope="col">' . self::e($t['col_name']) . '</th><th scope="col">' . self::e($t['col_type']) . '</th><th scope="col">' . self::e($t['col_host']) . '</th><th scope="col">' . self::e($t['col_duration']) . '</th><th scope="col">' . self::e($t['col_purpose']) . '</th></tr></thead><tbody>';
+                    foreach ($s['items'] as $it) {
+                        $h .= '<tr><td>' . self::e($it['name']) . '</td><td>' . self::e($it['typeLabel']) . '</td><td>' . self::e($it['host']) . '</td><td>' . self::e($it['duration']) . '</td><td>' . self::e($it['purpose']) . '</td></tr>';
+                    }
+                    $h .= '</tbody></table>';
+                }
+                $h .= '</div>';
+            }
+            $h .= '</section>';
+        }
+        return $h . '</div>';
+    }
+
     /** Passt der Host der URL zu den Einbettungs-Domains des Dienstes? (Subdomains zählen mit) */
     public static function urlFits(string $url, array $hosts): bool
     {

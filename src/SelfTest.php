@@ -29,6 +29,7 @@ final class SelfTest
             $t->config();
             $t->legal(Ports::store());
             $t->hosts(Ports::store());
+            $t->embeds();
         }
         echo "\nconsent:selftest: {$t->ok} ok, {$t->fail} Fehler\n";
         return $t->fail ? 1 : 0;
@@ -253,5 +254,18 @@ final class SelfTest
         $this->check(Consent::config(Compiler::build('main', 'de'))['gcm'] === null, 'Consent Mode abschaltbar');
         unset($p->settings['gcm']);
         Consent::flush();
+    }
+
+    /** Embeds in finished HTML and the overview for the privacy policy */
+    private function embeds(): void
+    {
+        echo "Einbettungen und Übersicht\n";
+        $html = '<p>Video:</p><oembed url="https://www.youtube.com/watch?v=abcdefghijk"></oembed><iframe src="https://www.example.net/x"></iframe><template><iframe src="https://www.youtube-nocookie.com/embed/abcdefghijk"></iframe></template>';
+        $out = Consent::filterEmbeds($html);
+        $this->check(str_contains($out, '<consent-embed service="youtube"') && substr_count($out, '<consent-embed') === 1, '<oembed> von YouTube → Platzhalter');
+        $this->check(str_contains($out, '<iframe src="https://www.example.net/x"></iframe>'), 'unbekannter Anbieter bleibt unverändert');
+        $this->check(substr_count($out, '<template>') === 2, 'Inhalt in <template> wird nicht doppelt verpackt');
+        $ov = Consent::overview('de');
+        $this->check(str_contains($ov, 'consent-overview') && str_contains($ov, 'Matomo') && str_contains($ov, '<table'), 'Übersicht der Dienste mit Speichereinträgen');
     }
 }
