@@ -495,7 +495,7 @@ Größe grob: S ≤ 1 Tag, M 2–3 Tage, L 4–7 Tage.
 
 | # | Paket | Ort | Größe |
 |---|---|---|---|
-| 1 | **Kern-Ergänzungen, Teil A (Voraussetzung):** `Config::cookie()`/`Consent::cookieName()`; `texts`-Überschreibungen inkl. Gruppen-Texte; Item-Zweck als Sprach-Map; `skey` bis 64; `gcm` auto/off; `Log::ACTIONS` + `gpc`-Bezeichnung; `.consent_manager-show-box`; Nonce; `headTags()` + Marker; `Config::filter()`, `Log::listen()`; Selbsttest-Fälle (Fingerabdruck R5 = Kern, Cookie aus 1.6 gültig) | Kern | M |
+| 1 | **Kern-Ergänzungen, Teil A (Voraussetzung):** `Config::cookie()`/`Consent::cookieName()`; `texts`-Überschreibungen inkl. Gruppen-Texte; Item-Zweck als Sprach-Map; `skey` bis 64; `gcm` auto/off; `Log::ACTIONS` + `gpc`-Bezeichnung; `.consent_manager-show-box`; Nonce; `headTags()` + Marker; `Config::filter()`, `Log::listen()`; `Ports::VERSION`; Selbsttest-Fälle (Fingerabdruck R5 = Kern, Cookie aus 1.6 gültig) | Kern | M |
 | 2 | **Kern-Ergänzungen, Teil B:** `Consent::overview()`; `Consent::filterEmbeds()` + `Basic\Embeds` mit R5-Fällen; `Design.extra` + `css_url`; `inline_scripts`-Schalter (E5) | Kern | M |
 | 3 | **Kern-Werkzeuge:** `Scanner::lookup()` + Scanner-Skript, `Catalog` (OCD-Parser, Datei-Ablage), `Import\ConsentManager` | Kern | M |
 | 4 | **Hülle Grundgerüst:** package.yml 2.0.0, Kern mitliefern (`autoload.php`, `tools/base-update.php`, VERSION, CI-Prüfung – Abschnitt 5a), Ports, API-Funktionen, RateLimit, OUTPUT_FILTER, REX_VAR, Rechte, Cronjob, Konsole (purge, status, selftest) | Hülle | M |
