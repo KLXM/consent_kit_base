@@ -302,7 +302,7 @@ final class Compiler
     {
         $out = [];
         preg_match_all('~([a-zA-Z_:][-a-zA-Z0-9_:.]*)(?:\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^\s>]+)))?~', $s, $m, PREG_SET_ORDER);
-        foreach ($m as $a) $out[strtolower($a[1])] = $a[2] !== '' ? $a[2] : (($a[3] ?? '') !== '' ? $a[3] : ($a[4] ?? ''));
+        foreach ($m as $a) $out[strtolower($a[1])] = ($a[2] ?? '') !== '' ? $a[2] : (($a[3] ?? '') !== '' ? $a[3] : ($a[4] ?? ''));
         return $out;
     }
 
