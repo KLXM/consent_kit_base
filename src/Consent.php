@@ -258,6 +258,28 @@ final class Consent
         ];
     }
 
+    /**
+     * Configuration for a preview of the banner in the admin (<consent-kit preview>): real services, texts and settings,
+     * but no cookie, no log, no Consent Mode, no default code, no floating button. Without an optional service an example
+     * group is added, so that switches and buttons can be judged. $lang: language of the admin (falls back to the start language).
+     */
+    public static function previewConfig(?string $lang = null, ?string $domain = null): array
+    {
+        $b = Compiler::build($domain, $lang ?? Ports::texts()->adminLanguage());
+        $cfg = Config::applyFilters(self::config($b), $b);
+        $cfg = array_replace($cfg, ['preview' => true, 'trigger' => false, 'gcm' => null, 'def' => false, 'quiet' => false,
+            'openMode' => 'always', 'embedOnly' => false, 'reload' => false, 'withId' => false]);
+        if (!array_filter($cfg['groups'], static fn(array $g): bool => !$g['required'])) {
+            [$name, $desc] = Schema::GROUPS['statistics'];
+            $t = fn(string $x) => Compiler::t($x, $b['lang']);
+            $cfg['groups'][] = ['key' => 'statistics', 'name' => $t($name), 'description' => $t($desc), 'required' => false, 'services' => [[
+                'key' => '_example', 'h' => 'x', 'name' => $t('Beispieldienst'), 'provider' => '', 'privacyUrl' => '', 'description' => '', 'items' => [],
+                'gcm' => [], 'embed' => [], 'x' => false, 'head' => [], 'body' => [], 'acc' => false, 'rev' => false, 'events' => false, 'v' => '', 'hosts' => [],
+            ]]];
+        }
+        return $cfg;
+    }
+
     /** Privacy policy / imprint link in $lang: setting (link picker of the host) or the host's own legal pages. @return array{0: ?string, 1: ?int} */
     public static function legal(string $which, ?string $lang = null): array
     {

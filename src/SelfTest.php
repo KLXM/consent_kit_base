@@ -27,6 +27,7 @@ final class SelfTest
         if (Ports::registered() && Ports::store() instanceof Testing\MemoryPorts) {
             $t->http(Ports::store());
             $t->config();
+            $t->preview();
             $t->legal(Ports::store());
             $t->hosts(Ports::store());
             $t->embeds();
@@ -185,6 +186,24 @@ final class SelfTest
         $this->check(!isset(Compiler::build('main', 'de')['services']['own_chat']), 'Dienst aus dem Code mit active: false wird nicht ausgeliefert');
         Config::reset();
         $this->check(Consent::settings()['layout'] === Schema::SETTING_DEFAULTS['layout'], 'ohne Code wieder die gespeicherten Werte');
+    }
+
+    /** Preview of the banner in the admin (Consent::previewConfig): never writes, real texts, example without optional services */
+    private function preview(): void
+    {
+        echo "Vorschau im Backend (Consent::previewConfig)\n";
+        $c = Consent::previewConfig('de', 'main');
+        $this->check($c['preview'] === true && $c['trigger'] === false && $c['gcm'] === null && $c['def'] === false && $c['withId'] === false, 'Vorschau: kein Cookie/Protokoll, kein Consent Mode, kein Standard-Code');
+        $this->check(($c['texts']['accept_all'] ?? '') === Consent::texts('de')['accept_all'] && str_contains((string) $c['css'], 'style.css'), 'Vorschau: Texte und Stylesheet der Website');
+        $this->check(Consent::previewConfig('en', 'main')['texts']['accept_all'] === 'Accept all', 'Vorschau in der Sprache des Backends');
+        Config::filter(static function (array $cfg): array {
+            $cfg['groups'] = array_values(array_filter($cfg['groups'], static fn(array $g): bool => $g['required']));
+            return $cfg;
+        });
+        $c = Consent::previewConfig('de', 'main');
+        Config::reset();
+        $opt = array_values(array_filter($c['groups'], static fn(array $g): bool => !$g['required']));
+        $this->check(count($opt) === 1 && $opt[0]['services'][0]['key'] === '_example', 'ohne optionalen Dienst: Beispielgruppe zur Ansicht');
     }
 
     /** Rules from the legal checklist (docs/rechtliches.md of consent_kit) */
