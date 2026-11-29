@@ -55,7 +55,7 @@ final class MemoryPorts implements Store, Texts, Links, Context, Theme
         foreach ($this->services as $i => $s) {
             if ($id > 0 && (int) $s['id'] === $id) { $this->services[$i] = ['id' => $id] + $data; return $id; }
         }
-        $id = 1 + max(0, ...array_map(static fn (array $s): int => (int) $s['id'], $this->services));
+        $id = 1 + max([0, ...array_map(static fn (array $s): int => (int) $s['id'], $this->services)]);
         $this->services[] = ['id' => $id] + $data;
 
         return $id;
