@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.0-beta.3 – 2026-11-29
+
+- `Consent::previewConfig()` für Vorschauen in der Verwaltung (kein Cookie, kein Protokoll, kein Consent Mode, Beispieldienst).
+
 ## 2.0.0-beta.2 – 2026-11-29
 
 - Nachreichen: nur bei Netz- und Serverfehlern, nachgereichte Einträge setzen keinen Cookie (aus dem Angleich von REDAXO 5).
