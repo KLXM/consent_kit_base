@@ -45,6 +45,12 @@ final class Consent
         self::flush();
     }
 
+    /** Append a query string to an address that may already have one */
+    public static function withQuery(string $url, string $query): string
+    {
+        return $url . (str_contains($url, '?') ? '&' : '?') . $query;
+    }
+
     /** HTML escaping (attributes and text) */
     public static function e(string $s): string
     {
@@ -168,7 +174,7 @@ final class Consent
             'v' => substr($b['hash'], 0, 10), 'rev' => Compiler::revision($b), 'epoch' => self::epoch(),
             'cookie' => self::COOKIE, 'dismissKey' => self::DISMISSED, 'days' => max(1, min(400, (int) $s['days'])), 'lang' => $lang,
             'endpoint' => Ports::context()->url('/consent/save'), 'code' => Ports::context()->url('/consent/js/'),
-            'ui' => self::asset('js/consent-ui.mjs'), 'css' => Ports::context()->url('/consent/style.css') . '?v=' . Design::version(),
+            'ui' => self::asset('js/consent-ui.mjs'), 'css' => self::withQuery(Ports::context()->url('/consent/style.css'), 'v=' . Design::version()),
             'layout' => (string) $s['layout'], 'position' => (string) $s['position'],
             'theme' => (string) $s['theme'], 'darkScope' => $s['theme'] === 'site' ? Ports::theme()->darkScope() : '',
             'dismiss' => (bool) $s['dismiss'], 'trigger' => (bool) $s['trigger'], 'reload' => (bool) $s['reload'],
