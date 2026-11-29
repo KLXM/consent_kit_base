@@ -33,10 +33,10 @@ final class Consent
         return Schema::settings(Ports::store()->settings());
     }
 
-    /** Epoch: raised by „ask everybody again“ – older decisions are void */
+    /** Epoch: raised by „ask everybody again“ – older decisions are void (starts at 0 like the Studio extension) */
     public static function epoch(): int
     {
-        return max(1, (int) Ports::store()->get('epoch', 1));
+        return (int) Ports::store()->get('epoch', 0);
     }
 
     public static function bumpEpoch(): void

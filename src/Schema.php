@@ -46,6 +46,77 @@ final class Schema
     /** Columns holding JSON in a service row */
     public const JSON_COLUMNS = ['description', 'params', 'param_defs', 'gcm', 'embed_hosts', 'csp', 'items', 'events', 'variants', 'hosts', 'sources', 'note'];
 
+    /** Database row of a service → array for the core (JSON decoded, types, CSP keys) */
+    public static function decodeService(array $r): array
+    {
+        foreach (self::JSON_COLUMNS as $k) {
+            $v = is_array($r[$k] ?? null) ? $r[$k] : json_decode((string) ($r[$k] ?? ''), true);
+            $r[$k] = is_array($v) ? $v : [];
+        }
+        $r['id'] = (int) ($r['id'] ?? 0);
+        $r['active'] = (bool) ($r['active'] ?? false);
+        $r['prio'] = (int) ($r['prio'] ?? 0);
+        $r['embed_only'] = (bool) ($r['embed_only'] ?? false);
+        foreach (self::CODE_FIELDS as $k) {
+            $r[$k] = (string) ($r[$k] ?? '');
+        }
+        foreach (['skey', 'grp', 'name', 'provider', 'privacy_url', 'preset', 'verified'] as $k) {
+            $r[$k] = (string) ($r[$k] ?? '');
+        }
+        $r['csp'] += ['script' => [], 'connect' => [], 'img' => [], 'frame' => []];
+
+        return $r;
+    }
+
+    /**
+     * Data of a service → database columns (only the given keys; JSON encoded, line breaks normalized)
+     *
+     * @return array<string, string|int>
+     */
+    public static function encodeService(array $data): array
+    {
+        $row = [];
+        foreach (['skey', 'grp', 'name', 'provider', 'privacy_url', 'preset', 'verified'] as $k) {
+            if (array_key_exists($k, $data)) {
+                $row[$k] = (string) $data[$k];
+            }
+        }
+        foreach (self::CODE_FIELDS as $k) {
+            if (array_key_exists($k, $data)) {
+                $row[$k] = str_replace("\r\n", "\n", (string) $data[$k]);
+            }
+        }
+        foreach (self::JSON_COLUMNS as $k) {
+            if (array_key_exists($k, $data)) {
+                $row[$k] = (string) json_encode($data[$k] ?? [], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+            }
+        }
+        foreach (['active', 'embed_only'] as $k) {
+            if (array_key_exists($k, $data)) {
+                $row[$k] = $data[$k] ? 1 : 0;
+            }
+        }
+        if (array_key_exists('prio', $data)) {
+            $row['prio'] = (int) $data['prio'];
+        }
+
+        return $row;
+    }
+
+    /**
+     * Display order: group (as in GROUPS), prio, id
+     *
+     * @param list<array<string, mixed>> $services decoded
+     * @return list<array<string, mixed>>
+     */
+    public static function sortServices(array $services): array
+    {
+        $order = array_flip(array_keys(self::GROUPS));
+        usort($services, static fn (array $a, array $b): int => [$order[$a['grp']] ?? 9, $a['prio'], $a['id']] <=> [$order[$b['grp']] ?? 9, $b['prio'], $b['id']]);
+
+        return $services;
+    }
+
     /** Stored settings merged with the defaults */
     public static function settings(array $stored): array
     {
