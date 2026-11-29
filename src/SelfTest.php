@@ -246,6 +246,8 @@ final class SelfTest
         Config::filter(fn (array $cfg): array => ['layout' => 'bar'] + $cfg);
         Http::save(['action' => 'reject_all'], ['HTTP_SEC_FETCH_SITE' => 'same-origin'], 'example.org', true);
         $this->check($seen === ['reject_all'], 'Haken nach dem Speichern (z. B. CONSENT_KIT_SAVED)');
+        [$st, $h] = Http::save(['action' => 'accept_all', 'accepted' => ['matomo'], 'replay' => true], ['HTTP_SEC_FETCH_SITE' => 'same-origin'], 'example.org', true);
+        $this->check($st === 200 && !isset($h['Set-Cookie']), 'nachgereichte Entscheidung: nur Protokoll, kein Cookie');
         $tags = Consent::headTags(['nonce' => 'abc']);
         $this->check(str_contains($tags, 'nonce="abc"') && str_contains($tags, '"layout":"bar"'), 'Nonce am Skript, Filter der Konfiguration (z. B. CONSENT_KIT_CONFIG)');
         $html = Consent::filterHtml('<html><head><title>x</title>' . Consent::MARKER . '<script src="a.js"></script></head><body></body></html>', []);

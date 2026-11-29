@@ -36,7 +36,11 @@ export function mount(api) {
   const post = body => fetch(cfg.endpoint, {
     method: 'POST', credentials: 'same-origin', keepalive: true,
     headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
-  }).then(res => { if (!res.ok) throw new Error(res.status); return res; }).catch(() => {
+  }).then(res => {
+    // only network and server errors are queued – a rejected request (4xx) would fail again on every page view
+    if (res.status >= 500) throw new Error(res.status);
+    return res;
+  }).catch(() => {
     store(() => { const q = JSON.parse(localStorage.getItem(cfg.pendingKey) || '[]'); q.push(body); localStorage.setItem(cfg.pendingKey, JSON.stringify(q.slice(-10))); });
     return null;
   });

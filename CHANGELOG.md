@@ -2,6 +2,7 @@
 
 ## Unveröffentlicht
 
+- Nachreichen: nur bei Netz- und Serverfehlern, nachgereichte Einträge setzen keinen Cookie (aus dem Angleich von REDAXO 5).
 - Import: eine Liste von Diensten ohne Hülle `{"services": …}` wird ebenfalls angenommen.
 
 ## 2.0.0-beta.1 – 2026-11-29
