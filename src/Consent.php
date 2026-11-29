@@ -30,7 +30,7 @@ final class Consent
     /** Settings merged with the defaults */
     public static function settings(): array
     {
-        return Schema::settings(Ports::store()->settings());
+        return array_replace(Schema::settings(Ports::store()->settings()), Config::fixedSettings());
     }
 
     /** Epoch: raised by „ask everybody again“ – older decisions are void (starts at 0 like the Studio extension) */
@@ -338,7 +338,7 @@ final class Consent
     {
         $out = [];
         try {
-            foreach (Ports::store()->services(true) as $s) {
+            foreach (Config::services(true) as $s) {
                 if ($s['embed_hosts'] && $s['grp'] !== 'necessary') $out[$s['skey']] = $s['name'];
             }
         } catch (\Throwable) {

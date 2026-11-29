@@ -12,6 +12,7 @@ use Klxm\ConsentKitBase\Port\Store;
 use Klxm\ConsentKitBase\Port\Texts;
 use Klxm\ConsentKitBase\Port\Theme;
 use Klxm\ConsentKitBase\Ports;
+use Klxm\ConsentKitBase\Schema;
 
 /**
  * All ports in memory – for tests and the self-test of the core without a host. Public properties can be changed
@@ -47,7 +48,7 @@ final class MemoryPorts implements Store, Texts, Links, Context, Theme
 
     // Store
     public function ready(): bool { return true; }
-    public function services(bool $onlyActive = false): array { return array_values(array_filter($this->services, static fn (array $s): bool => !$onlyActive || !empty($s['active']))); }
+    public function services(bool $onlyActive = false): array { return array_values(array_filter(array_map(Schema::decodeService(...), $this->services), static fn (array $s): bool => !$onlyActive || $s['active'])); }
     public function service(int $id): ?array { foreach ($this->services as $s) { if ((int) $s['id'] === $id) { return $s; } } return null; }
     public function serviceByKey(string $key): ?array { foreach ($this->services as $s) { if ($s['skey'] === $key) { return $s; } } return null; }
     public function saveService(int $id, array $data): int

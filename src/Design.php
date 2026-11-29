@@ -97,7 +97,7 @@ final class Design
     /** Gespeicherte Abweichungen (nur gültige Werte) */
     public static function overrides(): array
     {
-        return self::clean((array) Ports::store()->get('design', []));
+        return array_replace(self::clean((array) Ports::store()->get('design', [])), self::clean(Config::fixedDesign()));
     }
 
     public static function clean(array $in): array

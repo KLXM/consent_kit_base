@@ -26,6 +26,7 @@ final class SelfTest
         $t->markup();
         if (Ports::registered() && Ports::store() instanceof Testing\MemoryPorts) {
             $t->http(Ports::store());
+            $t->config();
         }
         echo "\nconsent:selftest: {$t->ok} ok, {$t->fail} Fehler\n";
         return $t->fail ? 1 : 0;
@@ -162,5 +163,22 @@ final class SelfTest
         $this->check($st === 404, 'ungültiger Dateiname → 404');
         [$st, $h, $css] = Http::style([]);
         $this->check($st === 200 && str_contains($css, '--_bg') && str_starts_with($h['Content-Type'], 'text/css'), 'Stylesheet mit Variablen');
+    }
+
+    /** Configuration in code: wins over the database, own services, fixed settings */
+    private function config(): void
+    {
+        echo "Konfiguration im Code (Config)\n";
+        Config::service('matomo', ['params' => ['matomo_url' => 'https://code.example.net/', 'site_id' => '9']]);
+        Config::service('own_chat', ['name' => 'Chat', 'group' => 'functional', 'html_head' => '<script src="https://chat.example.net/w.js"></script>']);
+        Config::settings(['layout' => 'bar', 'unknown' => 'x']);
+        $b = Compiler::build('main', 'de');
+        $this->check(in_array('https://code.example.net', $b['services']['matomo']['hosts']['script'] ?? [], true), 'Dienst aus dem Code schlägt die Datenbank (gleicher Schlüssel)');
+        $this->check(isset($b['services']['own_chat']) && $b['services']['own_chat']['grp'] === 'functional', 'eigener Dienst aus dem Code ist aktiv');
+        $this->check(Consent::settings()['layout'] === 'bar' && !isset(Consent::settings()['unknown']), 'Einstellung aus dem Code gilt, unbekannte Schlüssel entfallen');
+        Config::service('own_chat', ['name' => 'Chat', 'group' => 'functional', 'active' => false]);
+        $this->check(!isset(Compiler::build('main', 'de')['services']['own_chat']), 'Dienst aus dem Code mit active: false wird nicht ausgeliefert');
+        Config::reset();
+        $this->check(Consent::settings()['layout'] === Schema::SETTING_DEFAULTS['layout'], 'ohne Code wieder die gespeicherten Werte');
     }
 }

@@ -69,7 +69,7 @@ final class Compiler
         $services = [];
         $defaults = [];
         $gcm = [];
-        foreach (Ports::store()->services(true) as $s) {
+        foreach (Config::services(true) as $s) {
             if (!self::onDomain($s, $domain)) continue;
             $c = self::compile($s, $domain, $lang);
             if ($c === null) continue;   // unvollständig: nie ausliefern
