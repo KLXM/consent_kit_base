@@ -482,7 +482,12 @@ final class Consent
                 . '<a href="' . self::e($safe) . '" rel="noopener" target="_blank">' . self::e(I18n::site('{title} bei {name} öffnen', null, ['title' => $title !== '' ? $title : I18n::site('Inhalt'), 'name' => $name]))
                 . ' ' . self::e(I18n::site('(öffnet in neuem Tab)')) . '</a></p></noscript>';
         }
-        return '<consent-embed service="' . self::e($service) . '"' . ($title !== '' ? ' label="' . self::e($title) . '"' : '') . ' ratio="' . self::e($ratio) . '">'
+        // Preview image behind the placeholder (e.g. a still of the video) – own path or https only, never the provider's
+        // thumbnail URL before consent (that would transfer data); the host may serve it through its own proxy
+        $poster = trim((string) ($o['poster'] ?? ''));
+        $poster = preg_match('~^(/(?!/)|https://)[^\s"<>]+$~', $poster) ? $poster : '';
+        return '<consent-embed service="' . self::e($service) . '"' . ($title !== '' ? ' label="' . self::e($title) . '"' : '') . ' ratio="' . self::e($ratio) . '"'
+            . ($poster !== '' ? ' poster="' . self::e($poster) . '"' : '') . '>'
             . '<template>' . $html . '</template>' . $noscript . '</consent-embed>';
     }
 

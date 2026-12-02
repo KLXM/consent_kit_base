@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.0.0-beta.5 – 2026-12-03
+
+Angleich an FriendsOfREDAXO/consent_kit 1.9–1.14 (Oberfläche, keine Änderung an Ports oder Datenmodell):
+
+- **Datenschutzerklärung, Impressum und Widerruf immer sichtbar:** in Hinweis und Einstellungen unter den Schaltflächen (Fußzeile) statt am Ende des scrollenden Bereichs; normale Schriftgröße in Akzentfarbe (`--ck-links-size`, Standard `1em`), mindestens 24 px Trefferhöhe (WCAG 2.5.8). „Einwilligung widerrufen“ steht nach einer Entscheidung in derselben Zeile; Einwilligungs-ID und Hinweis zur Wirkung bleiben im Inhalt.
+- **Scroll-Hinweis und Scrollbalken:** Schatten am oberen/unteren Rand, solange es weitergeht; schmaler Scrollbalken in eigener Farbe nur bei Bedarf, auch unter macOS sichtbar (`--ck-scrollbar`, `--ck-dark-scrollbar`, folgt anfangs dem Rahmen; `--ck-scrollbar-size`).
+- **Box auf breiten Fenstern in voller Höhe:** Die Halbhöhen-Grenze (WCAG 2.4.11) gilt nur noch unter 60em Breite; auf breiten Fenstern belegt die Box nur eine Ecke, verdeckter Fokus wird wie bisher weggescrollt oder der Hinweis klappt zusammen.
+- **Widerruf löscht Cookies mit angehängter Kennung:** Namen ohne `*` treffen beim Löschen auch `name.…`, `name_…`, `name-…` – etwa `_pk_id.3.ab12` (Matomo) oder `_ga_XYZ`. Bisher blieben sie stehen.
+- **Platzhalter mit Vorschaubild:** `Consent::embed()`/`embedMarkup()` Option `poster` (eigene Adresse oder `https://`), abgedunkelt hinter Text und Schaltflächen. Gestaltung über `--ck-embed-radius`, `--ck-embed-padding`, `--ck-embed-width`, `--ck-embed-align`, `--ck-embed-buttons`, `--ck-embed-overlay` (0–1), `--ck-embed-blur`, `--ck-embed-facts`. Ein Proxy für Standbilder von YouTube/Vimeo (REDAXO 5: `Thumbnail`) braucht einen neuen Port – noch nicht im Kern, wird abgestimmt.
+- Selbsttest: 147 Prüfungen.
+
 ## 2.0.0-beta.4 – 2026-11-29
 
 - Platzhalter (`<consent-embed>`): unter dem Text Drittland (falls eingetragen) und Link zur Datenschutzerklärung des Anbieters – Information an der Stelle der Einwilligung (DSK OH Rn. 53, 121). Keine neuen Texte nötig.
