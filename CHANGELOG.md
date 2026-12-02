@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.0-beta.7 – 2026-12-03
+
+- **Platzhalter mit Vorschaubild wächst wieder mit dem Inhalt:** Statt `overflow: hidden` schneidet `clip-path` das Bild zu. Auf schmalen Bildschirmen waren Titel und dritte Schaltfläche abgeschnitten, weil die Mindesthöhe aus `aspect-ratio` nicht mehr griff (gemeldet und getestet in KLXM Studio).
+- **Platzhalter zentriert:** Text, Hinweise und Schaltflächen stehen auf derselben Achse. Standard von `--ck-embed-align` ist jetzt `center`; linksbündig mit `--ck-embed-align: start`. Die Absätze behalten dafür ihren seitlichen Rand (`margin-block` statt `margin`).
+
 ## 2.0.0-beta.6 – 2026-12-03
 
 - **Vorschaubilder für YouTube und Vimeo über den eigenen Server** (aus REDAXO 5 `Thumbnail`): Platzhalter ohne eigenes `poster` zeigen das Standbild des Videos. Der Browser fragt nie bei YouTube oder Vimeo an: Der Server holt das Bild einmal (nur JPEG/WebP/PNG bis 2 MB), legt es ab und liefert es danach als Datei aus. Bis dahin zeigt der Platzhalter auf den Endpunkt der Hülle, der nur signierte Adressen annimmt; ein Fehlschlag wird einen Tag gemerkt.
