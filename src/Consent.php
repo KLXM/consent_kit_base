@@ -484,6 +484,8 @@ final class Consent
         }
         // Preview image behind the placeholder (e.g. a still of the video) – own path or https only, never the provider's
         // thumbnail URL before consent (that would transfer data); the host may serve it through its own proxy
+        // without an own image: still of YouTube/Vimeo through the own server (setting video_poster, Thumbnails port)
+        if (!array_key_exists('poster', $o) && Ports::hasThumbnails() && !empty(self::settings()['video_poster'])) $o['poster'] = Thumbnail::forHtml($html) ?? '';
         $poster = trim((string) ($o['poster'] ?? ''));
         $poster = preg_match('~^(/(?!/)|https://)[^\s"<>]+$~', $poster) ? $poster : '';
         return '<consent-embed service="' . self::e($service) . '"' . ($title !== '' ? ' label="' . self::e($title) . '"' : '') . ' ratio="' . self::e($ratio) . '"'

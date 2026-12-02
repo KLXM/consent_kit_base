@@ -51,7 +51,7 @@ Folge: **Kern** = in den Kern übernehmen · **Hülle** = im R5-AddOn umsetzen �
 |---|---|---|---|
 | `<oembed>` (CKEditor 5/TinyMCE) | `Oembed`: YouTube (nocookie, `start`), Vimeo (`dnt`, private Hash), andere Anbieter, wenn ein Dienst den Host kennt, sonst Link | `Basic\Embeds::rewrite()` nur YouTube/Vimeo ohne Start/Hash, **niemand ruft `rewrite()` auf** | **Kern:** `Basic\Embeds` um die R5-Fälle erweitern und `Consent::filterEmbeds(string $html): string` (oembed → iframe → `<consent-embed>`) bereitstellen; nützt TipTap/Studio genauso. Schalter `oembed` bleibt Hülle. |
 | `block_embeds` (iframes bekannter Hosts im fertigen HTML verpacken) | `Embed::filter()` | fehlt | **Kern**, Teil von `filterEmbeds()` (bestehende `<consent-embed>` aussparen). |
-| `Consent::embed($key, $html, $options)` | ja (`title`, `ratio`, `poster`) | ja (+ `link`, `<noscript>`, `poster` ab beta.5) | Fassade. Vorschaubild-Proxy für YouTube/Vimeo nur in REDAXO 5 (`Thumbnail`, API `consent_kit_thumbnail`). |
+| `Consent::embed($key, $html, $options)` | ja (`title`, `ratio`, `poster`) | ja (+ `link`, `<noscript>`, `poster` ab beta.5) | Fassade. Vorschaubild-Proxy für YouTube/Vimeo ab beta.6 im Kern (`Thumbnail`, optionaler Port `Thumbnails`, `Http::thumbnail()`; Einstellung `video_poster`). |
 | Dienste-Übersicht für die Datenschutzerklärung | `Consent::overview($level)`, `REX_CONSENT_KIT[output=overview]` | fehlt | **Kern:** `Consent::overview(int $level = 3)` portieren (Klasse `consent-kit-overview` beibehalten); nützt allen. |
 | REX_VAR | `REX_CONSENT_KIT[]`, `[output=overview level=3]` | – | Hülle, unverändert. |
 

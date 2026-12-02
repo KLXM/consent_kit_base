@@ -35,6 +35,7 @@ Ports::register($store, $texts, $links, $context, $theme, $sanitizer, $embeds);
 | `Port\Theme` | Design-Tokens der Website für Farben und Ecken des Hinweises |
 | `Port\HtmlSanitizer` | sichere Link-Ziele (Standard: `Basic\Sanitizer`) |
 | `Port\EmbedRewriter` | Video-Adressen und `<oembed>` (Standard: `Basic\Embeds`) |
+| `Port\Thumbnails` | optional, `Ports::registerThumbnails()`: Ordner, Adressen und Download für Standbilder von YouTube/Vimeo hinter Platzhaltern; Endpunkt `Http::thumbnail()` |
 
 `Testing\MemoryPorts` setzt alle Ports im Speicher um – für Tests und `php bin/selftest`.
 

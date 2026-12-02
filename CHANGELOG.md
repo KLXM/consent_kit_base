@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.0-beta.6 – 2026-12-03
+
+- **Vorschaubilder für YouTube und Vimeo über den eigenen Server** (aus REDAXO 5 `Thumbnail`): Platzhalter ohne eigenes `poster` zeigen das Standbild des Videos. Der Browser fragt nie bei YouTube oder Vimeo an: Der Server holt das Bild einmal (nur JPEG/WebP/PNG bis 2 MB), legt es ab und liefert es danach als Datei aus. Bis dahin zeigt der Platzhalter auf den Endpunkt der Hülle, der nur signierte Adressen annimmt; ein Fehlschlag wird einen Tag gemerkt.
+- **Neuer optionaler Port** `Port\Thumbnails` über `Ports::registerThumbnails()` – `Ports::register()` bleibt unverändert, Hüllen ohne den Port verhalten sich wie bisher. Endpunkt: `Http::thumbnail($_GET)`.
+- Einstellung `video_poster` (Standard an); `['poster' => '']` schaltet das Vorschaubild für einen Platzhalter ab.
+- `Ports::VERSION` stimmt wieder mit der Version überein.
+- Selbsttest: 156 Prüfungen.
+
 ## 2.0.0-beta.5 – 2026-12-03
 
 Angleich an FriendsOfREDAXO/consent_kit 1.9–1.14 (Oberfläche, keine Änderung an Ports oder Datenmodell):
