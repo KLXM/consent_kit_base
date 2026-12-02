@@ -300,6 +300,11 @@ final class SelfTest
         $this->check(str_contains($out, '<consent-embed service="youtube"') && substr_count($out, '<consent-embed') === 1, '<oembed> von YouTube → Platzhalter');
         $this->check(str_contains($out, '<iframe src="https://www.example.net/x"></iframe>'), 'unbekannter Anbieter bleibt unverändert');
         $this->check(substr_count($out, '<template>') === 2, 'Inhalt in <template> wird nicht doppelt verpackt');
+        $p = Consent::embedMarkup('youtube', 'YouTube', '<iframe src="https://www.youtube-nocookie.com/embed/abcdefghijk"></iframe>', ['poster' => '/media/still.jpg']);
+        $this->check(str_contains($p, ' poster="/media/still.jpg"'), 'Vorschaubild (poster) aus eigener Adresse');
+        $q = Consent::embedMarkup('youtube', 'YouTube', '<iframe src="https://www.youtube-nocookie.com/embed/abcdefghijk"></iframe>', ['poster' => 'javascript:alert(1)']);
+        $r = Consent::embedMarkup('youtube', 'YouTube', '<iframe src="https://www.youtube-nocookie.com/embed/abcdefghijk"></iframe>', ['poster' => '//evil.example/x.jpg']);
+        $this->check(!str_contains($q, 'poster=') && !str_contains($r, 'poster='), 'unsicheres Vorschaubild wird verworfen');
         $ov = Consent::overview('de');
         $this->check(str_contains($ov, 'consent-overview') && str_contains($ov, 'Matomo') && str_contains($ov, '<table'), 'Übersicht der Dienste mit Speichereinträgen');
     }
