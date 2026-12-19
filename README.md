@@ -31,7 +31,7 @@ Ports::register($store, $texts, $links, $context, $theme, $sanitizer, $embeds);
 | `Port\Store` | Dienste, Einstellungen, Revisionen, Protokoll, Schlüssel-Wert-Speicher |
 | `Port\Texts` | Sprachen der Website und der Verwaltung (Übersetzungen der festen Texte liefert der Kern) |
 | `Port\Links` | Datenschutzerklärung und Impressum, aktuelle Seite |
-| `Port\Context` | Domains, Adressen der Routen, Dateien, Rechte, Schalter |
+| `Port\Context` | Domains, Adressen der Routen, Dateien, Rechte (`canManage()`, `canEditCode()` für den Code der Dienste, siehe `CodeGuard`), Schalter |
 | `Port\Theme` | Design-Tokens der Website für Farben und Ecken des Hinweises |
 | `Port\HtmlSanitizer` | sichere Link-Ziele (Standard: `Basic\Sanitizer`) |
 | `Port\EmbedRewriter` | Video-Adressen und `<oembed>` (Standard: `Basic\Embeds`) |

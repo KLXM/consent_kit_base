@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.0-beta.8 – 2026-12-19
+
+- **Eigenes Recht für den Code der Dienste** (wie FriendsOfREDAXO/consent_kit 1.17 `consent_kit[code]`): Neue Port-Methode `Context::canEditCode()` – **alle Hüllen müssen sie umsetzen** (Admin oder eigenes Recht; Konsole: `true`). Wer Consent verwalten darf, ändert weiter Namen, Texte, Einträge, Gruppen und die Werte der Platzhalter; HTML, JavaScript, CSP-Hosts, Ereignisse, Varianten, Einbettungs-Hosts und Platzhalter-Definitionen nur mit dem neuen Recht.
+- Neue Klasse `CodeGuard`: `lock()` behält beim Speichern ohne Recht den gespeicherten Code, `unsafeParams()` lässt in Platzhalter-Werten nichts zu, was aus einem String oder Attribut ausbricht, `hasCode()` erkennt Code in Diensten und Vorlagen.
+- Ohne Recht überspringen `Import\Services::save()` Dienste mit Code; `Presets::import()` und `Presets::deleteOwn()` verweigern eigene Vorlagen.
+- Selbsttest: 163 Prüfungen.
+
 ## 2.0.0-beta.7 – 2026-12-03
 
 - **Platzhalter mit Vorschaubild wächst wieder mit dem Inhalt:** Statt `overflow: hidden` schneidet `clip-path` das Bild zu. Auf schmalen Bildschirmen waren Titel und dritte Schaltfläche abgeschnitten, weil die Mindesthöhe aus `aspect-ratio` nicht mehr griff (gemeldet und getestet in KLXM Studio).
